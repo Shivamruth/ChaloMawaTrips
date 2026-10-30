@@ -1,0 +1,41 @@
+/* =========================================
+   16. HOW IT WORKS
+========================================= */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step-card {
+  position: relative;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.step-number {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  color: #d9ded8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 40px;
+}
+
+.step-card > svg {
+  margin: 25px 0 15px;
+  color: var(--orange);
+}
+
+.step-card h2 {
+  font-size: 25px;
+}
+
+.step-card p {
+  color: var(--muted);
+  font-size: 14px;
+}

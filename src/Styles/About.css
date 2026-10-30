@@ -1,0 +1,62 @@
+/* =========================================
+   15. ABOUT PAGE
+========================================= */
+
+.about-hero {
+  height: 460px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.about-hero img {
+  height: 100%;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  padding: 90px 0;
+}
+
+.about-story h2 {
+  font-size: 45px;
+}
+
+.about-story p {
+  color: var(--muted);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.value-card {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+}
+
+.value-card svg {
+  color: var(--orange);
+}
+
+.value-card h3 {
+  margin: 20px 0 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 14px;
+}

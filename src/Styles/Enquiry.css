@@ -1,0 +1,163 @@
+/* =========================================
+   13. ENQUIRY FORM
+========================================= */
+
+.enquiry-page .page-heading {
+  margin-bottom: 45px;
+}
+
+.enquiry-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr;
+  align-items: start;
+  gap: 35px;
+}
+
+.enquiry-form,
+.contact-form {
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-form h2,
+.contact-form h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 15px 16px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fdfdfb;
+  color: var(--text);
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--teal-light);
+  box-shadow: 0 0 0 4px rgba(18, 63, 58, 0.07);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 15px 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.consent-label input {
+  margin-top: 4px;
+  accent-color: var(--teal);
+}
+
+.submit-button {
+  width: 100%;
+  border: none;
+}
+
+.enquiry-summary {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-summary > img {
+  height: 240px;
+}
+
+.enquiry-summary-content {
+  padding: 25px;
+}
+
+.enquiry-summary-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.enquiry-summary-content > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+
+/* Database submission feedback */
+
+.enquiry-error {
+  margin: 16px 0;
+  padding: 12px 15px;
+  border: 1px solid #e7b8b2;
+  border-radius: 8px;
+  background: #fff1ef;
+  color: #a33127;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+
+
+.enquiry-error {
+  margin: 16px 0;
+  padding: 12px 15px;
+  border: 1px solid #e7b8b2;
+  border-radius: 8px;
+  background: #fff1ef;
+  color: #a33127;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

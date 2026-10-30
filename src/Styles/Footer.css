@@ -1,0 +1,61 @@
+/* =========================================
+   20. FOOTER
+========================================= */
+
+footer {
+  background: #102f2c;
+  color: white;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: #f7a47e;
+}
+
+.site-footer,
+.footer {
+  background: #102f2c;
+  color: white;
+}
+
+.footer-container,
+.footer-content {
+  max-width: 1240px;
+  width: 90%;
+  margin: auto;
+  padding: 65px 0 35px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 55px;
+}
+
+footer h2,
+footer h3,
+footer h4 {
+  color: white;
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+
+footer a {
+  display: inline-block;
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  width: 90%;
+  margin: auto;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}

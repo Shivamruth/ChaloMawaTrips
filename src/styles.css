@@ -1,0 +1,2068 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #183b36;
+  background: #fbfaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --teal: #123f3a;
+  --teal-light: #245c53;
+  --orange: #e97845;
+  --sand: #f5f0e7;
+  --cream: #fbfaf7;
+  --white: #ffffff;
+  --text: #183b36;
+  --muted: #71817b;
+  --border: #e9e7df;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+
+  --shadow-card: 0 12px 35px rgba(18, 63, 58, 0.07);
+  --shadow-hover: 0 20px 45px rgba(18, 63, 58, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--text);
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+textarea {
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--teal);
+}
+
+h1,
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+::selection {
+  background: var(--teal);
+  color: white;
+}
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 250, 247, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(18, 63, 58, 0.08);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+}
+
+header a {
+  transition: color 0.25s ease;
+}
+
+header a:hover {
+  color: var(--orange);
+}
+
+/* Common header class names */
+
+.site-header,
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 250, 247, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-container,
+.nav-container,
+.navbar,
+.header-inner {
+  max-width: 1240px;
+  width: 90%;
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo,
+.brand,
+.site-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.nav-links,
+.nav-menu,
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a,
+.nav-menu a,
+.desktop-nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #415b54;
+}
+
+.menu-toggle,
+.mobile-menu-button,
+.hamburger {
+  display: none;
+}
+
+/* =========================================
+   3. BUTTONS
+========================================= */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 13px 23px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  color: white;
+  background: var(--orange);
+  box-shadow: 0 7px 18px rgba(233, 120, 69, 0.2);
+}
+
+.btn-primary:hover {
+  color: white;
+  background: #d86635;
+  box-shadow: 0 12px 24px rgba(233, 120, 69, 0.25);
+}
+
+.btn-secondary {
+  color: var(--teal);
+  background: transparent;
+  border-color: rgba(18, 63, 58, 0.25);
+}
+
+.btn-secondary:hover {
+  background: var(--sand);
+}
+
+/* =========================================
+   4. COMMON PAGE LAYOUT
+========================================= */
+
+.page-container {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+  padding: 70px 0 100px;
+}
+
+.page-heading {
+  max-width: 760px;
+  margin: 25px auto 65px;
+  text-align: center;
+}
+
+.page-heading h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  margin: 14px 0 20px;
+}
+
+.page-heading > p:not(.eyebrow) {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.back-link:hover {
+  color: var(--orange);
+}
+
+/* =========================================
+   5. HOME PAGE HERO
+========================================= */
+
+.hero {
+  max-width: 1400px;
+  width: 92%;
+  margin: 35px auto 85px;
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content {
+  padding: 35px 0;
+}
+
+.hero-content h1 {
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.hero-description {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.hero-note {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hero-image {
+  position: relative;
+  height: 550px;
+  border-radius: 180px 180px 25px 25px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-image img {
+  height: 100%;
+  transition: transform 0.8s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.04);
+}
+
+.image-caption {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  color: var(--teal);
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   6. INTRO SECTION
+========================================= */
+
+.intro-section {
+  padding: 90px 20px;
+  background: var(--sand);
+  text-align: center;
+}
+
+.intro-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  background: white;
+  color: var(--orange);
+  border-radius: 50%;
+}
+
+.intro-section h2 {
+  font-size: clamp(34px, 4vw, 49px);
+  margin: 13px 0;
+}
+
+.intro-section > p:last-child {
+  max-width: 650px;
+  margin: 15px auto 0;
+  color: var(--muted);
+}
+
+/* =========================================
+   7. SECTION HEADINGS
+========================================= */
+
+.trips-section,
+.values-section {
+  padding: 90px 0;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.section-top h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 10px 0;
+}
+
+.section-top p:not(.eyebrow) {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.text-link:hover {
+  color: var(--teal);
+}
+
+/* =========================================
+   8. PREMIUM TRIP CARDS
+========================================= */
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* Main card */
+
+.trip-card {
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  background: white;
+  border: 1px solid rgba(18, 63, 58, 0.07);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.trip-card:hover {
+  transform: translateY(-9px);
+  box-shadow: var(--shadow-hover);
+}
+
+.trip-card img {
+  height: 250px;
+  transition: transform 0.6s ease;
+}
+
+.trip-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Common image wrappers */
+
+.trip-card-image,
+.trip-image,
+.trip-card .image-wrapper {
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+}
+
+.trip-card-image img,
+.trip-image img,
+.trip-card .image-wrapper img {
+  height: 100%;
+}
+
+.trip-card-content,
+.trip-content,
+.trip-card .card-content {
+  padding: 24px;
+}
+
+.trip-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  line-height: 1.3;
+  margin: 10px 0;
+}
+
+.trip-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.trip-card a {
+  color: var(--teal);
+}
+
+.trip-card a:hover {
+  color: var(--orange);
+}
+
+.trip-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 7px 13px;
+  color: #8b5629;
+  background: #fff1df;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.trip-card .btn {
+  margin-top: 12px;
+}
+
+/* =========================================
+   9. CALL TO ACTION
+========================================= */
+
+.cta-section {
+  margin: 35px auto 90px;
+  padding: 85px 25px;
+  border-radius: var(--radius-lg);
+  background: var(--teal);
+  color: white;
+  text-align: center;
+}
+
+.cta-section h2 {
+  max-width: 750px;
+  margin: 15px auto;
+  color: white;
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.2;
+}
+
+.cta-section > p:not(.eyebrow) {
+  max-width: 600px;
+  margin: 15px auto 30px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cta-section .eyebrow {
+  color: #f7a47e;
+}
+
+/* =========================================
+   10. EXPLORE TRIPS / SEARCH
+========================================= */
+
+.trip-search-section {
+  margin-bottom: 45px;
+}
+
+.search-box {
+  max-width: 650px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 20px;
+  margin: 0 auto 25px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: white;
+  color: var(--muted);
+  box-shadow: 0 5px 20px rgba(18, 63, 58, 0.04);
+}
+
+.search-box:focus-within {
+  border-color: var(--teal-light);
+  box-shadow: 0 0 0 4px rgba(18, 63, 58, 0.08);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+
+.category-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-button {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: white;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+
+/* =========================================
+   11. EMPTY STATES
+========================================= */
+
+.empty-state {
+  padding: 65px 25px;
+  border-radius: var(--radius-lg);
+  background: var(--sand);
+  text-align: center;
+}
+
+.empty-state h2,
+.empty-state h3 {
+  font-size: 30px;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+.empty-state .btn {
+  margin-top: 15px;
+}
+
+.not-found {
+  margin: 50px auto;
+}
+
+/* =========================================
+   12. TRIP DETAILS
+========================================= */
+
+.trip-detail-hero {
+  height: 490px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  margin-bottom: 65px;
+  background: var(--teal);
+}
+
+.trip-detail-hero > img {
+  height: 100%;
+  filter: brightness(0.66);
+}
+
+.trip-detail-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: flex-start;
+  padding: 55px;
+  color: white;
+}
+
+.trip-detail-overlay h1 {
+  max-width: 800px;
+  color: white;
+  font-size: clamp(42px, 6vw, 68px);
+  margin: 10px 0;
+}
+
+.trip-detail-overlay p:last-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+}
+
+.trip-detail-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.trip-detail-content h2 {
+  font-size: 39px;
+  margin: 10px 0 20px;
+}
+
+.trip-detail-content > p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.detail-highlights {
+  margin-top: 40px;
+}
+
+.detail-highlights h3 {
+  font-size: 23px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 15px 0;
+  color: var(--muted);
+}
+
+.highlight-item svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.planning-note,
+.how-note {
+  margin-top: 35px;
+  padding: 24px;
+  background: var(--sand);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius-sm);
+}
+
+.planning-note p,
+.how-note p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.trip-detail-sidebar {
+  padding: 30px;
+  position: sticky;
+  top: 110px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.detail-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.detail-info span {
+  color: var(--muted);
+}
+
+.detail-info strong {
+  color: var(--teal);
+  text-align: right;
+}
+
+.enquiry-button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.sidebar-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   13. ENQUIRY FORM
+========================================= */
+
+.enquiry-page .page-heading {
+  margin-bottom: 45px;
+}
+
+.enquiry-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr;
+  align-items: start;
+  gap: 35px;
+}
+
+.enquiry-form,
+.contact-form {
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-form h2,
+.contact-form h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 15px 16px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fdfdfb;
+  color: var(--text);
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--teal-light);
+  box-shadow: 0 0 0 4px rgba(18, 63, 58, 0.07);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 15px 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.consent-label input {
+  margin-top: 4px;
+  accent-color: var(--teal);
+}
+
+.submit-button {
+  width: 100%;
+  border: none;
+}
+
+.enquiry-summary {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-summary > img {
+  height: 240px;
+}
+
+.enquiry-summary-content {
+  padding: 25px;
+}
+
+.enquiry-summary-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.enquiry-summary-content > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   14. SUCCESS PAGE
+========================================= */
+
+.success-page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+
+.success-content {
+  max-width: 650px;
+  text-align: center;
+}
+
+.success-icon {
+  color: #3b9874;
+  margin-bottom: 25px;
+}
+
+.success-content h1 {
+  font-size: clamp(40px, 5vw, 58px);
+}
+
+.success-content > p {
+  color: var(--muted);
+}
+
+.success-note {
+  padding: 17px;
+  margin: 25px 0;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  font-size: 13px;
+}
+
+/* =========================================
+   15. ABOUT PAGE
+========================================= */
+
+.about-hero {
+  height: 460px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.about-hero img {
+  height: 100%;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  padding: 90px 0;
+}
+
+.about-story h2 {
+  font-size: 45px;
+}
+
+.about-story p {
+  color: var(--muted);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.value-card {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+}
+
+.value-card svg {
+  color: var(--orange);
+}
+
+.value-card h3 {
+  margin: 20px 0 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   16. HOW IT WORKS
+========================================= */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step-card {
+  position: relative;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.step-number {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  color: #d9ded8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 40px;
+}
+
+.step-card > svg {
+  margin: 25px 0 15px;
+  color: var(--orange);
+}
+
+.step-card h2 {
+  font-size: 25px;
+}
+
+.step-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   17. FAQ ACCORDION
+========================================= */
+
+.faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: 0 5px 18px rgba(18, 63, 58, 0.035);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 23px 25px;
+  border: none;
+  background: white;
+  color: var(--teal);
+  text-align: left;
+  font-weight: 700;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.faq-chevron.open {
+  transform: rotate(180deg);
+  color: var(--orange);
+}
+
+.faq-answer {
+  padding: 0 25px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   18. CONTACT PAGE
+========================================= */
+
+.contact-info {
+  padding: 35px 20px 35px 0;
+}
+
+.contact-info h2 {
+  font-size: 39px;
+  line-height: 1.2;
+}
+
+.contact-info > p {
+  color: var(--muted);
+}
+
+.contact-info-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--orange);
+}
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-method svg {
+  color: var(--orange);
+}
+
+.contact-method p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-success {
+  padding: 35px 5px;
+  text-align: center;
+}
+
+.contact-success p {
+  color: var(--muted);
+}
+
+/* =========================================
+   19. PRIVACY AND TERMS
+========================================= */
+
+.legal-page {
+  max-width: 850px;
+}
+
+.legal-page h1 {
+  font-size: 55px;
+}
+
+.legal-page h2 {
+  margin-top: 38px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.legal-page p {
+  color: var(--muted);
+}
+
+.legal-note {
+  padding: 20px;
+  margin-top: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  font-size: 13px;
+}
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
+footer {
+  background: #102f2c;
+  color: white;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: #f7a47e;
+}
+
+.site-footer,
+.footer {
+  background: #102f2c;
+  color: white;
+}
+
+.footer-container,
+.footer-content {
+  max-width: 1240px;
+  width: 90%;
+  margin: auto;
+  padding: 65px 0 35px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 55px;
+}
+
+footer h2,
+footer h3,
+footer h4 {
+  color: white;
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+
+footer a {
+  display: inline-block;
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  width: 90%;
+  margin: auto;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+/* =========================================
+   21. ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content,
+.page-heading,
+.trip-card,
+.value-card,
+.step-card {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* =========================================
+   22. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 950px) {
+  .hero {
+    gap: 30px;
+    min-height: 450px;
+  }
+
+  .hero-image {
+    height: 450px;
+  }
+
+  .trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trip-detail-layout,
+  .enquiry-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-detail-sidebar {
+    position: static;
+  }
+
+  .value-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container,
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-story {
+    gap: 30px;
+  }
+}
+
+/* =========================================
+   23. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+  .page-container {
+    width: 90%;
+    padding: 45px 0 65px;
+  }
+
+  .header-container,
+  .nav-container,
+  .navbar,
+  .header-inner {
+    width: 90%;
+    min-height: 70px;
+  }
+
+  .logo,
+  .brand,
+  .site-logo {
+    font-size: 23px;
+  }
+
+  .hero {
+    width: 90%;
+    margin: 20px auto 55px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hero-content {
+    padding: 25px 0 0;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(43px, 12vw, 58px);
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-image {
+    height: 380px;
+    border-radius: 110px 110px 20px 20px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+  }
+
+  .intro-section {
+    padding: 65px 22px;
+  }
+
+  .trips-section,
+  .values-section {
+    padding: 60px 0;
+  }
+
+  .section-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trip-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .trip-card img,
+  .trip-card-image,
+  .trip-image,
+  .trip-card .image-wrapper {
+    height: 235px;
+  }
+
+  .cta-section {
+    margin: 20px auto 55px;
+    padding: 60px 22px;
+  }
+
+  .page-heading {
+    margin: 15px auto 40px;
+  }
+
+  .page-heading h1 {
+    font-size: 43px;
+  }
+
+  .page-heading > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+
+  .category-filters {
+    justify-content: flex-start;
+  }
+
+  .filter-button {
+    padding: 9px 15px;
+  }
+
+  .trip-detail-hero {
+    height: 380px;
+    margin-bottom: 40px;
+  }
+
+  .trip-detail-overlay {
+    padding: 25px;
+  }
+
+  .trip-detail-overlay h1 {
+    font-size: 42px;
+  }
+
+  .trip-detail-content h2 {
+    font-size: 33px;
+  }
+
+  .trip-detail-sidebar {
+    padding: 23px;
+  }
+
+  .enquiry-form,
+  .contact-form {
+    padding: 24px 19px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .enquiry-summary > img {
+    height: 210px;
+  }
+
+  .about-hero {
+    height: 300px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    padding: 55px 0;
+    gap: 10px;
+  }
+
+  .about-story h2,
+  .contact-info h2 {
+    font-size: 35px;
+  }
+
+  .value-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-question {
+    padding: 19px;
+    font-size: 13px;
+  }
+
+  .faq-answer {
+    padding: 0 19px 17px;
+  }
+
+  .footer-container,
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 45px 0 25px;
+  }
+
+  .legal-page h1 {
+    font-size: 42px;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding: 12px 19px;
+  }
+}
+
+/* =========================================
+   24. ACCESSIBILITY AND SMALL SCREENS
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(233, 120, 69, 0.65);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-content h1 {
+    font-size: 39px;
+  }
+
+  .hero-image {
+    height: 310px;
+  }
+
+  .trip-detail-overlay h1 {
+    font-size: 34px;
+  }
+}
+
+
+/* =========================================
+   STRANGER TRAILS - HOMEPAGE REDESIGN
+========================================= */
+
+.home-page {
+  background: #fbfaf7;
+}
+
+/* HERO */
+
+.home-hero {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 90px 9%;
+  background:
+    linear-gradient(90deg, rgba(8, 35, 32, 0.88), rgba(8, 35, 32, 0.35)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2000")
+    center 48% / cover no-repeat;
+  color: white;
+}
+
+.home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(8, 35, 32, 0.35),
+    transparent 45%
+  );
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f2a477;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.home-hero h1 {
+  color: white;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.12;
+  margin: 0 0 23px;
+  letter-spacing: -1.5px;
+}
+
+.home-hero h1 span {
+  color: #f2a477;
+}
+
+.home-hero-content > p:not(.home-hero-note) {
+  color: rgba(255,255,255,0.86);
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.home-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 23px;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.home-outline-btn:hover {
+  background: white;
+  color: #123f3a;
+}
+
+.home-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 35px;
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+}
+
+.home-hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,0.7);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* INTRO */
+
+.home-intro {
+  max-width: 1100px;
+  margin: auto;
+  padding: 105px 25px 85px;
+  text-align: center;
+}
+
+.home-intro-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #d9784d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-intro-label span {
+  width: 25px;
+  height: 2px;
+  background: #e97845;
+}
+
+.home-intro h2 {
+  color: #153f39;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.25;
+  margin: 24px 0;
+}
+
+.home-intro h2 span,
+.home-section-heading h2 span {
+  color: #df8055;
+}
+
+.home-intro > p {
+  max-width: 650px;
+  margin: auto;
+  color: #68716d;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.home-feature-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  margin-top: 65px;
+  text-align: center;
+}
+
+.home-feature {
+  padding: 15px;
+}
+
+.home-feature-icon {
+  width: 58px;
+  height: 58px;
+  margin: auto auto 19px;
+  display: grid;
+  place-items: center;
+  background: #e9eee8;
+  color: #17483f;
+  border-radius: 50%;
+}
+
+.home-feature h3 {
+  color: #173f39;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.home-feature p {
+  color: #737b76;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* TRIPS */
+
+.home-trips {
+  padding: 85px 8%;
+  background: #f2efe7;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.home-section-heading .home-intro-label {
+  justify-content: flex-start;
+}
+
+.home-section-heading h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #153f39;
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 17px 0 12px;
+}
+
+.home-section-heading p {
+  color: #737b76;
+  line-height: 1.7;
+}
+
+.home-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #17483f;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-bottom: 10px;
+}
+
+.home-view-all:hover {
+  color: #df8055;
+}
+
+.home-empty {
+  text-align: center;
+  padding: 40px;
+  color: #68716d;
+}
+
+/* TRIP CARDS */
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 27px;
+}
+
+.trip-card {
+  min-width: 0;
+  background: #fff;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #e8e4dc;
+  box-shadow: 0 7px 25px rgba(25, 55, 46, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trip-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(25, 55, 46, 0.13);
+}
+
+.trip-image {
+  display: block;
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  background: #dfe7df;
+}
+
+.trip-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.trip-card:hover .trip-image img {
+  transform: scale(1.06);
+}
+
+.trip-status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #f5f0e7;
+  color: #17483f;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.trip-image-arrow {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  color: #17483f;
+}
+
+.trip-card-content {
+  padding: 23px;
+}
+
+.trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  color: #737b76;
+  font-size: 12px;
+}
+
+.trip-category {
+  color: #d9784d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.trip-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trip-card-title {
+  margin: 19px 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.trip-card-title a {
+  color: #153f39;
+  text-decoration: none;
+}
+
+.trip-card-title a:hover {
+  color: #d9784d;
+}
+
+.trip-card-description {
+  color: #727a75;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 70px;
+}
+
+.trip-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #eeeae3;
+  padding-top: 17px;
+  margin-top: 17px;
+}
+
+.trip-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #68716d;
+  font-size: 12px;
+}
+
+.trip-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #17483f;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.trip-explore-link:hover {
+  color: #d9784d;
+}
+
+/* CTA */
+
+.home-cta {
+  padding: 90px 25px;
+  text-align: center;
+  background: #123f3a;
+  color: white;
+}
+
+.home-cta-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  color: #f2a477;
+  border: 1px solid rgba(242,164,119,0.5);
+  border-radius: 50%;
+}
+
+.home-cta > p {
+  color: #f2a477;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.home-cta h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 47px);
+  line-height: 1.3;
+  margin: 22px 0 30px;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero {
+    min-height: 590px;
+    padding: 75px 7%;
+  }
+
+  .home-feature-row {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    min-height: 620px;
+    padding: 65px 23px;
+    background-position: 58% center;
+  }
+
+  .home-hero h1 {
+    font-size: 43px;
+  }
+
+  .home-hero-content > p:not(.home-hero-note) {
+    font-size: 15px;
+  }
+
+  .home-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero-buttons .btn,
+  .home-outline-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .home-hero-bottom {
+    left: 23px;
+    right: 23px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .home-intro {
+    padding: 75px 23px;
+  }
+
+  .home-feature-row {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 45px;
+  }
+
+  .home-trips {
+    padding: 70px 20px;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-image {
+    height: 235px;
+  }
+
+  .trip-card-description {
+    min-height: 0;
+  }
+
+  .home-cta {
+    padding: 75px 22px;
+  }
+}

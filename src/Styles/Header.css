@@ -1,0 +1,240 @@
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(251, 250, 247, 0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(18, 63, 58, 0.10);
+}
+
+.nav-container {
+  max-width: 1240px;
+  width: 90%;
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+
+/* BRAND LOGO */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--teal);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+  color: var(--teal);
+  transition: all 0.25s ease;
+}
+
+.brand:hover .brand-icon {
+  background: var(--teal);
+  color: white;
+}
+
+/* DESKTOP NAVIGATION */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(17px, 2.3vw, 32px);
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #415b54;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:not(.nav-button)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:not(.nav-button):hover,
+.nav-links a.active {
+  color: var(--orange);
+}
+
+.nav-links a:not(.nav-button):hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* FIND YOUR TRIP BUTTON */
+
+.nav-links .nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 30px;
+  background: var(--orange);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.nav-links .nav-button:hover {
+  background: var(--teal);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.nav-button svg {
+  transition: transform 0.25s ease;
+}
+
+.nav-button:hover svg {
+  transform: translateX(4px);
+}
+
+/* MOBILE MENU BUTTON - HIDDEN ON DESKTOP */
+
+.mobile-menu {
+  display: none;
+  width: 43px;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(18, 63, 58, 0.18);
+  border-radius: 12px;
+  background: var(--teal);
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mobile-menu:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.mobile-menu svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.2;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .nav-container {
+    min-height: 75px;
+    gap: 15px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 5% 22px;
+    background: #fbfaf7;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 15px 25px rgba(18, 63, 58, 0.09);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 15px 5px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(18, 63, 58, 0.08);
+  }
+
+  .nav-links a:not(.nav-button)::after {
+    display: none;
+  }
+
+  .nav-links .nav-button {
+    margin-top: 15px;
+    padding: 15px;
+    border-bottom: none;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .nav-container {
+    width: 92%;
+    min-height: 70px;
+  }
+
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .mobile-menu {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+}

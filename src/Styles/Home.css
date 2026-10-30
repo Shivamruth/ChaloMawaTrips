@@ -1,0 +1,685 @@
+
+/* =========================================
+   HOME PAGE - STRANGER TRAILS
+========================================= */
+
+.home-page {
+  width: 100%;
+  overflow: hidden;
+  background: #fffdf8;
+  color: #193f39;
+}
+
+.section-container {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+}
+
+.home-section-kicker {
+  display: inline-block;
+  color: #d47c3e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 650px;
+  padding: 90px max(5%, calc((100% - 1160px) / 2));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.home-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 27px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.home-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(43px, 6.2vw, 76px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.home-hero h1 span {
+  color: #f3b47e;
+}
+
+.home-hero-content > p {
+  max-width: 560px;
+  margin: 25px 0 30px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.home-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 23px;
+  border: none;
+  border-radius: 7px;
+  background: #e58b4b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.home-primary-button:hover {
+  transform: translateY(-3px);
+  background: #ce7437;
+}
+
+.home-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-text-button:hover {
+  color: #f3b47e;
+}
+
+.home-hero-note {
+  margin-top: 27px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.home-hero-bottom {
+  position: absolute;
+  right: 5%;
+  bottom: 28px;
+  left: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e99a5e;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.home-intro {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr;
+  gap: 70px;
+  align-items: start;
+  padding-top: 105px;
+  padding-bottom: 105px;
+}
+
+.home-intro-label {
+  padding-top: 10px;
+}
+
+.home-intro-content h2,
+.home-section-heading h2,
+.home-centered-heading h2,
+.home-how-heading h2,
+.home-cta-content h2 {
+  margin: 0;
+  color: #193f39;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.home-intro-content h2 span {
+  color: #d47c3e;
+}
+
+.home-intro-content > p {
+  max-width: 700px;
+  margin: 22px 0;
+  color: #68736e;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.home-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c87339;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-inline-link:hover {
+  color: #174c46;
+}
+
+/* =========================================
+   FEATURED TRIPS
+========================================= */
+
+.home-trips-section {
+  padding: 95px 0 105px;
+  background: #f4f1e9;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 38px;
+}
+
+.home-section-heading h2 {
+  margin-top: 13px;
+}
+
+.home-section-heading p,
+.home-centered-heading > p,
+.home-how-heading > p {
+  max-width: 610px;
+  margin: 14px 0 0;
+  color: #68736e;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.home-view-all {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 5px;
+  color: #c87339;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* =========================================
+   WHY STRANGER TRAILS
+========================================= */
+
+.home-why-section {
+  padding: 105px 0;
+  background: #fffdf8;
+}
+
+.home-centered-heading {
+  max-width: 720px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.home-centered-heading h2 {
+  margin-top: 14px;
+}
+
+.home-centered-heading > p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.home-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.home-benefit-card {
+  padding: 34px 28px;
+  border: 1px solid #eee8dc;
+  border-radius: 13px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(25, 63, 57, 0.08);
+}
+
+.home-benefit-icon,
+.home-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 12px;
+  background: #edf3ef;
+  color: #24584f;
+}
+
+.home-benefit-card h3,
+.home-step h3 {
+  margin: 23px 0 12px;
+  color: #193f39;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.home-benefit-card p,
+.home-step p {
+  margin: 0;
+  color: #68736e;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.home-how-section {
+  padding-top: 100px;
+  padding-bottom: 105px;
+}
+
+.home-how-heading {
+  max-width: 650px;
+  margin-bottom: 50px;
+}
+
+.home-how-heading h2 {
+  margin-top: 14px;
+}
+
+.home-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.home-step {
+  position: relative;
+  padding: 28px 25px;
+  border-top: 1px solid #e6dfd2;
+  background: #fff;
+}
+
+.home-step-number {
+  display: block;
+  margin-bottom: 25px;
+  color: #d47c3e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.home-step h3 {
+  margin-top: 20px;
+}
+
+.home-how-link {
+  margin-top: 35px;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.home-cta-section {
+  padding: 90px 5%;
+  background: #174c46;
+  text-align: center;
+}
+
+.home-cta-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.home-cta-content .home-section-kicker {
+  color: #f1b17d;
+}
+
+.home-cta-content h2 {
+  margin-top: 17px;
+  color: #fffdf8;
+}
+
+.home-cta-content > p {
+  max-width: 550px;
+  margin: 20px auto 28px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+  .home-hero {
+    min-height: 590px;
+  }
+
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .home-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-benefits-grid {
+    gap: 16px;
+  }
+
+  .home-benefit-card {
+    padding: 27px 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .section-container {
+    width: 90%;
+  }
+
+  .home-hero {
+    min-height: 620px;
+    padding: 75px 6%;
+    background-position: 58% center;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(40px, 11vw, 55px);
+  }
+
+  .home-hero-content > p {
+    font-size: 15px;
+  }
+
+  .home-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .home-hero-bottom {
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .home-intro {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .home-trips-section,
+  .home-why-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .home-featured-grid,
+  .home-benefits-grid,
+  .home-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-featured-grid {
+    gap: 22px;
+  }
+
+  .home-centered-heading {
+    margin-bottom: 35px;
+  }
+
+  .home-benefit-card {
+    padding: 28px 24px;
+  }
+
+  .home-how-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .home-steps-grid {
+    gap: 18px;
+  }
+
+  .home-step {
+    padding: 25px 20px;
+  }
+
+  .home-cta-section {
+    padding: 75px 6%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   EXTRA MOBILE OPTIMISATION
+========================================= */
+
+@media (max-width: 480px) {
+
+  /* Prevent horizontal scrolling */
+  .home-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .section-container {
+    width: 92%;
+  }
+
+  /* Hero section */
+  .home-hero {
+    min-height: 590px;
+    padding: 65px 5%;
+    background-position: 60% center;
+  }
+
+  .home-hero-content {
+    width: 100%;
+  }
+
+  .home-hero-tag {
+    font-size: 9px;
+    padding: 8px 11px;
+    margin-bottom: 22px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(36px, 10vw, 45px);
+    line-height: 1.17;
+    letter-spacing: -0.8px;
+  }
+
+  .home-hero-content > p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 20px 0 25px;
+  }
+
+  .home-primary-button {
+    min-height: 49px;
+    padding: 0 17px;
+    font-size: 13px;
+  }
+
+  .home-hero-note {
+    max-width: 280px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .home-hero-bottom {
+    flex-wrap: wrap;
+    gap: 7px;
+    bottom: 20px;
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  /* Section headings */
+  .home-intro-content h2,
+  .home-section-heading h2,
+  .home-centered-heading h2,
+  .home-how-heading h2,
+  .home-cta-content h2 {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .home-intro-content > p,
+  .home-section-heading p,
+  .home-centered-heading > p,
+  .home-how-heading > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Featured trip cards */
+  .home-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  /* Benefits */
+  .home-benefit-card {
+    padding: 25px 20px;
+  }
+
+  .home-benefit-card h3,
+  .home-step h3 {
+    font-size: 19px;
+  }
+
+  /* How it works */
+  .home-steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .home-step {
+    padding: 22px 18px;
+  }
+
+  /* Final CTA */
+  .home-cta-section {
+    padding: 65px 5%;
+  }
+
+  .home-cta-content > p {
+    font-size: 14px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .home-hero h1 {
+    font-size: 34px;
+  }
+
+  .home-hero-bottom {
+    font-size: 6px;
+    gap: 5px;
+  }
+
+  .home-intro-content h2,
+  .home-section-heading h2,
+  .home-centered-heading h2,
+  .home-how-heading h2,
+  .home-cta-content h2 {
+    font-size: 27px;
+  }
+}

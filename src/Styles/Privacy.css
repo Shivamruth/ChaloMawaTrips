@@ -1,0 +1,30 @@
+/* =========================================
+   19. PRIVACY AND TERMS
+========================================= */
+
+.legal-page {
+  max-width: 850px;
+}
+
+.legal-page h1 {
+  font-size: 55px;
+}
+
+.legal-page h2 {
+  margin-top: 38px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.legal-page p {
+  color: var(--muted);
+}
+
+.legal-note {
+  padding: 20px;
+  margin-top: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  font-size: 13px;
+}

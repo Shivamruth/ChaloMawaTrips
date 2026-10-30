@@ -1,0 +1,53 @@
+/* =========================================
+   18. CONTACT PAGE
+========================================= */
+
+.contact-info {
+  padding: 35px 20px 35px 0;
+}
+
+.contact-info h2 {
+  font-size: 39px;
+  line-height: 1.2;
+}
+
+.contact-info > p {
+  color: var(--muted);
+}
+
+.contact-info-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--orange);
+}
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-method svg {
+  color: var(--orange);
+}
+
+.contact-method p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-success {
+  padding: 35px 5px;
+  text-align: center;
+}
+
+.contact-success p {
+  color: var(--muted);
+}

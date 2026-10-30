@@ -1,0 +1,35 @@
+/* =========================================
+   14. SUCCESS PAGE
+========================================= */
+
+.success-page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+
+.success-content {
+  max-width: 650px;
+  text-align: center;
+}
+
+.success-icon {
+  color: #3b9874;
+  margin-bottom: 25px;
+}
+
+.success-content h1 {
+  font-size: clamp(40px, 5vw, 58px);
+}
+
+.success-content > p {
+  color: var(--muted);
+}
+
+.success-note {
+  padding: 17px;
+  margin: 25px 0;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  font-size: 13px;
+}

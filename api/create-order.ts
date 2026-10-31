@@ -1,30 +1,37 @@
+
 import Razorpay from "razorpay";
 import { randomUUID } from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
 const TOTAL_PER_PERSON_PAISE = 1950000; // ₹19,500
 const ADVANCE_PER_PERSON_PAISE = 1365000; // ₹13,650
-const BALANCE_PER_PERSON_PAISE =
-  TOTAL_PER_PERSON_PAISE - ADVANCE_PER_PERSON_PAISE;
+const BALANCE_PER_PERSON_PAISE = 585000; // ₹5,850
 
 const BOARDING_POINT = "Miyapur, Hyderabad";
 const DEPARTURE_AT = "2026-11-17T18:00:00+05:30";
 
 function isValidDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
     return false;
   }
 
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value;
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
 }
 
 function ageOnDeparture(dateOfBirth: string): number {
   const birth = new Date(`${dateOfBirth}T00:00:00.000Z`);
   const departure = new Date(DEPARTURE_AT);
 
-  let age = departure.getUTCFullYear() - birth.getUTCFullYear();
+  let age =
+    departure.getUTCFullYear() - birth.getUTCFullYear();
 
   const monthDifference =
     departure.getUTCMonth() - birth.getUTCMonth();
@@ -41,25 +48,38 @@ function ageOnDeparture(dateOfBirth: string): number {
 }
 
 export default async function handler(req: any, res: any) {
+  // Only POST requests are allowed.
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed",
+    });
   }
 
+  // Read server-side environment variables.
   const razorpayKeyId = process.env.RAZORPAY_KEY_ID;
   const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET;
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseServiceKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (
-    !razorpayKeyId ||
-    !razorpayKeySecret ||
-    !supabaseUrl ||
-    !supabaseServiceKey
-  ) {
-    console.error("Payment or database server configuration is missing.");
+  // Check configuration without exposing secret values.
+  const missingVariables = [];
+
+  if (!razorpayKeyId) missingVariables.push("RAZORPAY_KEY_ID");
+  if (!razorpayKeySecret) missingVariables.push("RAZORPAY_KEY_SECRET");
+  if (!supabaseUrl) missingVariables.push("SUPABASE_URL");
+  if (!supabaseServiceKey) {
+    missingVariables.push("SUPABASE_SERVICE_ROLE_KEY");
+  }
+
+  if (missingVariables.length > 0) {
+    console.error(
+      "Missing server environment variables:",
+      missingVariables
+    );
 
     return res.status(500).json({
-      error: "Booking service is temporarily unavailable.",
+      error: "Booking service configuration is incomplete.",
     });
   }
 
@@ -75,7 +95,7 @@ export default async function handler(req: any, res: any) {
 
     const count = Number(travellers);
 
-    // Validate lead traveller and booking information.
+    // Validate lead traveller details.
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -91,11 +111,12 @@ export default async function handler(req: any, res: any) {
       count > 12
     ) {
       return res.status(400).json({
-        error: "Enter valid contact details and a traveller count between 1 and 12.",
+        error:
+          "Enter valid contact details and a traveller count between 1 and 12.",
       });
     }
 
-    // Validate traveller details.
+    // Validate all traveller details.
     if (
       !Array.isArray(traveller_details) ||
       traveller_details.length !== count
@@ -176,14 +197,15 @@ export default async function handler(req: any, res: any) {
       phone: emergency_contact.phone.trim(),
     };
 
-    // All prices are calculated on the server.
+    // Calculate all amounts on the server.
     const totalAmount = TOTAL_PER_PERSON_PAISE * count;
     const advanceAmount = ADVANCE_PER_PERSON_PAISE * count;
     const balanceAmount = BALANCE_PER_PERSON_PAISE * count;
 
+    // Initialize Supabase using the server-only service role key.
     const supabase = createClient(
-      supabaseUrl,
-      supabaseServiceKey,
+      supabaseUrl!,
+      supabaseServiceKey!,
       {
         auth: {
           autoRefreshToken: false,
@@ -192,27 +214,54 @@ export default async function handler(req: any, res: any) {
       }
     );
 
+    // Initialize Razorpay using the matching server-side key pair.
     const razorpay = new Razorpay({
-      key_id: razorpayKeyId,
-      key_secret: razorpayKeySecret,
+      key_id: razorpayKeyId!,
+      key_secret: razorpayKeySecret!,
     });
 
     // Create Razorpay order for the 70% advance.
-    const order = await razorpay.orders.create({
-      amount: advanceAmount,
-      currency: "INR",
-      receipt: `goa_${randomUUID().replace(/-/g, "").slice(0, 24)}`,
-      notes: {
-        trip_slug: "goa",
-        customer_name: customerName.slice(0, 100),
-        customer_email: customerEmail.slice(0, 100),
-        customer_phone: customerPhone.slice(0, 20),
-        travellers: String(count),
-        payment_type: "70_percent_advance",
-      },
-    });
+    let order;
 
-    // Save booking and traveller information in Supabase.
+    try {
+      order = await razorpay.orders.create({
+        amount: advanceAmount,
+        currency: "INR",
+        receipt: `goa_${randomUUID().replace(/-/g, "").slice(0, 24)}`,
+        notes: {
+          trip_slug: "goa",
+          customer_name: customerName.slice(0, 100),
+          customer_email: customerEmail.slice(0, 100),
+          customer_phone: customerPhone.slice(0, 20),
+          travellers: String(count),
+          payment_type: "70_percent_advance",
+        },
+      });
+    } catch (razorpayError: any) {
+      const statusCode = razorpayError?.statusCode;
+      const errorCode = razorpayError?.error?.code;
+      const description = razorpayError?.error?.description;
+
+      // Log diagnostic information, never credentials.
+      console.error("Razorpay order creation failed:", {
+        statusCode,
+        errorCode,
+        description,
+      });
+
+      if (statusCode === 401) {
+        return res.status(502).json({
+          error:
+            "Razorpay rejected the server credentials. Please contact support.",
+        });
+      }
+
+      return res.status(502).json({
+        error: "Unable to create the payment order. Please try again.",
+      });
+    }
+
+    // Save the pending booking and traveller information.
     const { data: booking, error: bookingError } = await supabase
       .from("trip_bookings")
       .insert({
@@ -228,8 +277,6 @@ export default async function handler(req: any, res: any) {
         razorpay_order_id: order.id,
         booking_status: "pending_payment",
         payment_status: "created",
-
-        // Additional booking information.
         traveller_details: validatedTravellers,
         emergency_contact: validatedEmergencyContact,
         boarding_point: BOARDING_POINT,
@@ -239,16 +286,18 @@ export default async function handler(req: any, res: any) {
       .single();
 
     if (bookingError || !booking) {
-      console.error(
-        "Pending booking could not be saved:",
-        bookingError?.code || "unknown"
-      );
+      console.error("Pending booking could not be saved:", {
+        code: bookingError?.code,
+        message: bookingError?.message,
+      });
 
       return res.status(500).json({
-        error: "We could not save your booking details. Please try again later.",
+        error:
+          "We could not save your booking details. Please try again later.",
       });
     }
 
+    // Return the order details to the frontend.
     return res.status(200).json({
       booking_id: booking.id,
       order_id: order.id,
@@ -257,16 +306,11 @@ export default async function handler(req: any, res: any) {
       key_id: razorpayKeyId,
     });
   } catch (error: any) {
-    console.error(
-      "Create order error:",
-      error?.statusCode || error?.code || "unknown"
-    );
-
-    if (error?.statusCode === 401) {
-      return res.status(401).json({
-        error: "Payment authentication failed. Please contact support.",
-      });
-    }
+    console.error("Create order unexpected error:", {
+      message: error?.message,
+      code: error?.code,
+      statusCode: error?.statusCode,
+    });
 
     return res.status(500).json({
       error: "Unable to create your booking. Please try again.",

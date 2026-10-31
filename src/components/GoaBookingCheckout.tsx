@@ -1,5 +1,15 @@
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import {
+  CalendarDays,
+  MapPin,
+  ShieldCheck,
+  UserRound,
+  HeartPulse,
+  Phone,
+  CreditCard,
+}  from "lucide-react";
+import "./../Styles/GoaBookingCheckout.css";
 
 declare global {
   interface Window {
@@ -7,9 +17,15 @@ declare global {
   }
 }
 
-const TOTAL_PER_PERSON = 1949900; // ₹19,499 in paise
-const ADVANCE_PER_PERSON = 1364930; // 70% in paise
+const TOTAL_PER_PERSON = 1950000;
+const ADVANCE_PER_PERSON = 1365000;
 const BALANCE_PER_PERSON = TOTAL_PER_PERSON - ADVANCE_PER_PERSON;
+
+type Traveller = {
+  name: string;
+  dateOfBirth: string;
+  medicalInfo: string;
+};
 
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -33,26 +49,111 @@ function formatRupees(paise: number) {
   });
 }
 
+function calculateAge(dateOfBirth: string): number {
+  if (!dateOfBirth) return -1;
+
+  const birth = new Date(`${dateOfBirth}T00:00:00`);
+  const today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDifference = today.getMonth() - birth.getMonth();
+
+  if (
+    monthDifference < 0 ||
+    (monthDifference === 0 && today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+}
+
 export default function GoaBookingCheckout() {
-  const [name, setName] = useState("");
+  const [travellers, setTravellers] = useState<Traveller[]>([
+    { name: "", dateOfBirth: "", medicalInfo: "" },
+  ]);
+
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [travellers, setTravellers] = useState(1);
+
+  const [emergencyName, setEmergencyName] = useState("");
+  const [emergencyRelationship, setEmergencyRelationship] = useState("");
+  const [emergencyPhone, setEmergencyPhone] = useState("");
+
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [bookingReference, setBookingReference] = useState("");
 
-  const advance = ADVANCE_PER_PERSON * travellers;
-  const balance = BALANCE_PER_PERSON * travellers;
-  const total = TOTAL_PER_PERSON * travellers;
+  const travellerCount = travellers.length;
+  const total = TOTAL_PER_PERSON * travellerCount;
+  const advance = ADVANCE_PER_PERSON * travellerCount;
+  const balance = BALANCE_PER_PERSON * travellerCount;
 
-  async function startPayment(event: React.FormEvent<HTMLFormElement>) {
+  function updateTraveller(
+    index: number,
+    field: keyof Traveller,
+    value: string
+  ) {
+    setTravellers((current) =>
+      current.map((traveller, i) =>
+        i === index ? { ...traveller, [field]: value } : traveller
+      )
+    );
+  }
+
+  function changeTravellerCount(count: number) {
+    setTravellers((current) => {
+      if (count > current.length) {
+        return [
+          ...current,
+          ...Array.from({ length: count - current.length }, () => ({
+            name: "",
+            dateOfBirth: "",
+            medicalInfo: "",
+          })),
+        ];
+      }
+
+      return current.slice(0, count);
+    });
+  }
+
+  async function startPayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
     setBookingReference("");
 
-    if (!name.trim() || !email.trim() || travellers < 1 || travellers > 12) {
-      setMessage("Please enter valid booking details.");
+    if (
+      !email.trim() ||
+      !phone.trim() ||
+      !emergencyName.trim() ||
+      !emergencyRelationship.trim() ||
+      !emergencyPhone.trim()
+    ) {
+      setMessage("Please complete all contact and emergency contact details.");
+      return;
+    }
+
+    for (let i = 0; i < travellers.length; i++) {
+      const traveller = travellers[i];
+      const age = calculateAge(traveller.dateOfBirth);
+
+      if (!traveller.name.trim() || !traveller.dateOfBirth) {
+        setMessage(`Please complete the name and date of birth for Traveller ${i + 1}.`);
+        return;
+      }
+
+      if (age < 20 || age > 35) {
+        setMessage(
+          `Traveller ${i + 1} must be between 20 and 35 years old. Current calculated age: ${age}.`
+        );
+        return;
+      }
+    }
+
+    if (!acceptedTerms) {
+      setMessage("Please accept the booking and payment terms before continuing.");
       return;
     }
 
@@ -65,10 +166,25 @@ export default function GoaBookingCheckout() {
         throw new Error("Unable to load Razorpay Checkout. Please try again.");
       }
 
+      const leadTraveller = travellers[0];
+
       const orderResponse = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, travellers }),
+        body: JSON.stringify({
+          name: leadTraveller.name,
+          email,
+          phone,
+          travellers: travellerCount,
+          traveller_details: travellers,
+          emergency_contact: {
+            name: emergencyName,
+            relationship: emergencyRelationship,
+            phone: emergencyPhone,
+          },
+          boarding_point: "Miyapur, Hyderabad",
+          departure: "17 November 2026, 6:00 PM",
+        }),
       });
 
       const orderData = await orderResponse.json();
@@ -82,19 +198,19 @@ export default function GoaBookingCheckout() {
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Stranger Trails",
-        description: `Goa trip – ${travellers} traveller(s), 70% advance`,
+        description: `Goa trip – ${travellerCount} traveller(s), 70% advance`,
         order_id: orderData.order_id,
         prefill: {
-          name,
+          name: leadTraveller.name,
           email,
           contact: phone,
         },
         notes: {
           trip: "Goa",
-          travellers: String(travellers),
+          travellers: String(travellerCount),
         },
         theme: {
-          color: "#103B3B",
+          color: "#174c46",
         },
         modal: {
           ondismiss: () => {
@@ -124,14 +240,14 @@ export default function GoaBookingCheckout() {
 
             if (!verification.captured) {
               setMessage(
-                "Your payment response was verified, but the payment is not captured yet. Please contact Stranger Trails before trying to pay again."
+                "Payment response verified, but payment is not captured yet. Please contact Stranger Trails before trying again."
               );
               return;
             }
 
             setBookingReference(verification.payment_id);
             setMessage(
-              "Your advance payment has been verified and captured. Please save your payment reference."
+              "Your advance payment has been verified and captured. Your booking is awaiting organiser confirmation."
             );
           } catch (error: any) {
             setMessage(
@@ -150,7 +266,7 @@ export default function GoaBookingCheckout() {
         setLoading(false);
         setMessage(
           response?.error?.description ||
-            "Payment failed. Please try again or use another payment method."
+            "Payment failed. Please try again."
         );
       });
 
@@ -163,90 +279,293 @@ export default function GoaBookingCheckout() {
 
   return (
     <section className="goa-booking">
-      <span className="eyebrow">Your Goa story starts here</span>
-      <h2>Book now, as a stranger.</h2>
-      <p>
-        Reserve your place on the Stranger Trails Goa trip with a 70% advance.
-      </p>
+      <div className="goa-booking-heading">
+        <span className="eyebrow">YOUR GOA STORY STARTS HERE</span>
+        <h2>Book now, as a stranger.</h2>
+        <p>
+          Share your details to register for the Goa group getaway.
+          All travellers must be between 20 and 35 years old.
+        </p>
+      </div>
 
-      <form onSubmit={startPayment}>
-        <label>
-          Full name
-          <input
-            required
-            autoComplete="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your full name"
-          />
-        </label>
+      <form onSubmit={startPayment} className="goa-booking-form">
+        <div className="booking-form-section">
+          <div className="booking-section-title">
+            <UserRound />
+            <div>
+              <h3>Traveller details</h3>
+              <p>Enter the details of everyone joining the trip.</p>
+            </div>
+          </div>
 
-        <label>
-          Email address
-          <input
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-          />
-        </label>
+          <label className="booking-field">
+            Number of travellers
+            <select
+              value={travellerCount}
+              onChange={(e) => changeTravellerCount(Number(e.target.value))}
+            >
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((count) => (
+                <option key={count} value={count}>
+                  {count} {count === 1 ? "traveller" : "travellers"}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        <label>
-          Mobile number
-          <input
-            type="tel"
-            autoComplete="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Enter your mobile number"
-          />
-        </label>
+          {travellers.map((traveller, index) => {
+            const age = calculateAge(traveller.dateOfBirth);
 
-        <label>
-          Number of travellers
-          <select
-            value={travellers}
-            onChange={(e) => setTravellers(Number(e.target.value))}
-          >
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((count) => (
-              <option key={count} value={count}>
-                {count} {count === 1 ? "traveller" : "travellers"}
-              </option>
-            ))}
-          </select>
-        </label>
+            return (
+              <div className="traveller-card" key={index}>
+                <h4>Traveller {index + 1}</h4>
 
-        <div className="goa-payment-summary">
-          <div><span>Total trip price</span><strong>{formatRupees(total)}</strong></div>
-          <div><span>70% advance due now</span><strong>{formatRupees(advance)}</strong></div>
-          <div><span>Remaining 30%</span><strong>{formatRupees(balance)}</strong></div>
-          <small>
-            The remaining balance is due 3–7 days before departure. For this
-            trip, the payment deadline will be communicated between 10 and
-            14 November 2026.
-          </small>
+                <div className="booking-fields-grid">
+                  <label className="booking-field">
+                    Full name
+                    <input
+                      required
+                      value={traveller.name}
+                      onChange={(e) =>
+                        updateTraveller(index, "name", e.target.value)
+                      }
+                      placeholder="Name as on your ID"
+                    />
+                  </label>
+
+                  <label className="booking-field">
+                    Date of birth
+                    <input
+                      required
+                      type="date"
+                      value={traveller.dateOfBirth}
+                      onChange={(e) =>
+                        updateTraveller(index, "dateOfBirth", e.target.value)
+                      }
+                    />
+                    {traveller.dateOfBirth && (
+                      <span className={age >= 20 && age <= 35 ? "age-valid" : "age-invalid"}>
+                        {age} years old
+                        {age >= 20 && age <= 35
+                          ? " — Eligible"
+                          : " — Not eligible"}
+                      </span>
+                    )}
+                  </label>
+                </div>
+
+                <label className="booking-field">
+                  Medical conditions, allergies or medication
+                  <textarea
+                    rows={2}
+                    value={traveller.medicalInfo}
+                    onChange={(e) =>
+                      updateTraveller(index, "medicalInfo", e.target.value)
+                    }
+                    placeholder="Mention any relevant medical information, or write None"
+                  />
+                  <span className="field-hint">
+                    Share only information relevant to your safety during the trip.
+                  </span>
+                </label>
+              </div>
+            );
+          })}
         </div>
 
-        <button className="button button-orange" type="submit" disabled={loading}>
-          {loading ? "Processing..." : "Pay advance & reserve"}
+        <div className="booking-form-section">
+          <div className="booking-section-title">
+            <Phone />
+            <div>
+              <h3>Lead traveller contact</h3>
+              <p>We'll use these details for booking updates.</p>
+            </div>
+          </div>
+
+          <div className="booking-fields-grid">
+            <label className="booking-field">
+              Email address
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+              />
+            </label>
+
+            <label className="booking-field">
+              Mobile number
+              <input
+                required
+                type="tel"
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Enter your mobile number"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="booking-form-section">
+          <div className="booking-section-title">
+            <HeartPulse />
+            <div>
+              <h3>Emergency contact</h3>
+              <p>Someone we can contact if an emergency arises.</p>
+            </div>
+          </div>
+
+          <div className="booking-fields-grid">
+            <label className="booking-field">
+              Contact person's name
+              <input
+                required
+                value={emergencyName}
+                onChange={(e) => setEmergencyName(e.target.value)}
+                placeholder="Emergency contact name"
+              />
+            </label>
+
+            <label className="booking-field">
+              Relationship
+              <input
+                required
+                value={emergencyRelationship}
+                onChange={(e) => setEmergencyRelationship(e.target.value)}
+                placeholder="e.g. Parent, sibling, friend"
+              />
+            </label>
+
+            <label className="booking-field full-width">
+              Emergency mobile number
+              <input
+                required
+                type="tel"
+                value={emergencyPhone}
+                onChange={(e) => setEmergencyPhone(e.target.value)}
+                placeholder="Emergency contact number"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="booking-form-section boarding-section">
+          <div className="booking-section-title">
+            <MapPin />
+            <div>
+              <h3>Boarding information</h3>
+              <p>Your departure details.</p>
+            </div>
+          </div>
+
+          <div className="boarding-info-card">
+            <div>
+              <span>Boarding point</span>
+              <strong>Miyapur, Hyderabad</strong>
+            </div>
+            <div>
+              <span>Departure</span>
+              <strong>17 November 2026 · 6:00 PM</strong>
+            </div>
+            <div>
+              <span>Arrival in Goa</span>
+              <strong>18 November 2026 · 12:00 Noon</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="goa-payment-summary">
+          <div className="booking-section-title">
+            <CreditCard />
+            <div>
+              <h3>Payment summary</h3>
+              <p>Review your trip amount before paying.</p>
+            </div>
+          </div>
+
+          <div className="payment-row">
+            <span>Price per traveller</span>
+            <strong>{formatRupees(TOTAL_PER_PERSON)}</strong>
+          </div>
+
+          <div className="payment-row">
+            <span>Number of travellers</span>
+            <strong>{travellerCount}</strong>
+          </div>
+
+          <div className="payment-row total-row">
+            <span>Total trip amount</span>
+            <strong>{formatRupees(total)}</strong>
+          </div>
+
+          <div className="advance-payment-row">
+            <div>
+              <span>70% advance payable now</span>
+              <strong>{formatRupees(advance)}</strong>
+            </div>
+            <span className="payment-due-tag">Pay now</span>
+          </div>
+
+          <div className="payment-row balance-row">
+            <span>Remaining 30%</span>
+            <strong>{formatRupees(balance)}</strong>
+          </div>
+
+          <div className="payment-deadline">
+            <CalendarDays size={19} />
+            <p>
+              <strong>Payment terms</strong>
+              Pay 70% of the total trip amount now to reserve your place.
+              The remaining 30% must be paid on or before
+              <strong> 15 November 2026</strong>, two days before departure.
+            </p>
+          </div>
+        </div>
+
+        <label className="booking-consent">
+          <input
+            type="checkbox"
+            checked={acceptedTerms}
+            onChange={(e) => setAcceptedTerms(e.target.checked)}
+          />
+          <span>
+            I confirm that the traveller details provided are accurate,
+            everyone meets the 20–35 age requirement, and I agree to the
+            70% advance and 30% balance payment schedule. I consent to the
+            organisers using the submitted contact and relevant medical
+            information for trip coordination and safety.
+          </span>
+        </label>
+
+        <button
+          className="goa-pay-button"
+          type="submit"
+          disabled={loading}
+        >
+          {loading ? "Processing..." : `Pay ${formatRupees(advance)} & Reserve`}
         </button>
-      </form>
 
-      {message && <p role="status" className="goa-payment-message">{message}</p>}
+        {message && (
+          <p role="status" className="goa-payment-message">
+            {message}
+          </p>
+        )}
 
-      {bookingReference && (
-        <p className="goa-payment-reference">
-          Payment reference: <strong>{bookingReference}</strong>
+        {bookingReference && (
+          <p className="goa-payment-reference">
+            Payment reference: <strong>{bookingReference}</strong>
+          </p>
+        )}
+
+        <p className="goa-payment-note">
+          <ShieldCheck size={17} />
+          Payment is subject to successful verification. Your booking is
+          confirmed only after payment capture and acknowledgement by the
+          Stranger Trails organisers. Please keep your payment reference.
         </p>
-      )}
-
-      <small className="goa-payment-note">
-        Your booking is not confirmed until payment is captured and the
-        booking is acknowledged by Stranger Trails. Please review the
-        applicable booking and cancellation terms before paying.
-      </small>
+      </form>
     </section>
   );
 }

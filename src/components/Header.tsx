@@ -14,15 +14,21 @@ export default function Header() {
       <div className="nav-container">
         <Link to="/" className="brand" onClick={closeMenu}>
           <span className="brand-icon">
-            <Compass size={25} />
+            <Compass size={27} />
           </span>
-          <span>stranger trails</span>
+
+          <span className="brand-name">
+            <strong>ChaloMawaTrip</strong>
+            <small>TRAVEL • EXPLORE • MAKE MEMORIES</small>
+          </span>
         </Link>
 
         <button
           className="mobile-menu"
+          type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -44,11 +50,7 @@ export default function Header() {
             FAQs
           </NavLink>
 
-          <Link
-            to="/trips"
-            className="nav-button"
-            onClick={closeMenu}
-          >
+          <Link to="/trips" className="nav-button" onClick={closeMenu}>
             Find Your Trip <ArrowRight size={16} />
           </Link>
         </nav>

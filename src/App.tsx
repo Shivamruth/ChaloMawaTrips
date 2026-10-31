@@ -1,5 +1,10 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -25,10 +30,21 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
+
           <Route path="/trips" element={<Trips />} />
           <Route path="/trips/:slug" element={<TripDetails />} />
+
+          {/* Redirect old Goa URL */}
+          <Route
+            path="/goa"
+            element={<Navigate to="/trips/goa" replace />}
+          />
+
           <Route path="/enquire/:slug" element={<Enquiry />} />
-          <Route path="/enquiry-success" element={<EnquirySuccess />} />
+          <Route
+            path="/enquiry-success"
+            element={<EnquirySuccess />}
+          />
 
           <Route path="/about" element={<About />} />
           <Route path="/how-it-works" element={<HowItWorks />} />

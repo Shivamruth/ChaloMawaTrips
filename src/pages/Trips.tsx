@@ -31,7 +31,7 @@ export default function Trips() {
   return (
     <main className="page-container">
       <section className="page-heading">
-        <p className="eyebrow">EXPLORE WITH STRANGER TRAILS</p>
+        <p className="eyebrow">EXPLORE WITH Chalo Mawa Trips</p>
         <h1>Find your next trail.</h1>
         <p>
           New destinations, shared experiences, and people you'll be glad

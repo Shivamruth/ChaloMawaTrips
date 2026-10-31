@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link to="/" className="brand">
             <Compass size={25} />
-            <span>stranger trails</span>
+            <span>Chalo Mawa Trips</span>
           </Link>
 
           <p>
@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Stranger Trails. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Chalo Mawa Trips. All rights reserved.</p>
         <p>Come as strangers. Leave with stories.</p>
       </div>
     </footer>

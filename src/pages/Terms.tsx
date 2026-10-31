@@ -2,13 +2,13 @@
 export default function Terms() {
   return (
     <main className="page-container legal-page">
-      <p className="eyebrow">STRANGER TRAILS</p>
+      <p className="eyebrow">Chalo Mawa Trips</p>
       <h1>Terms & Conditions</h1>
       <p>Last updated: To be confirmed</p>
 
       <h2>1. Website information</h2>
       <p>
-        The Stranger Trails website provides information about the travel
+        The Chalo Mawa Trips website provides information about the travel
         experiences being planned by the business.
       </p>
 

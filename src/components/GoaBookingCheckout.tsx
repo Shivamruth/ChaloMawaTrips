@@ -197,7 +197,7 @@ export default function GoaBookingCheckout() {
         key: orderData.key_id,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "Stranger Trails",
+        name: "Chalo Mawa Trips",
         description: `Goa trip – ${travellerCount} traveller(s), 70% advance`,
         order_id: orderData.order_id,
         prefill: {
@@ -240,7 +240,7 @@ export default function GoaBookingCheckout() {
 
             if (!verification.captured) {
               setMessage(
-                "Payment response verified, but payment is not captured yet. Please contact Stranger Trails before trying again."
+                "Payment response verified, but payment is not captured yet. Please contact Chalo Mawa Trips before trying again."
               );
               return;
             }
@@ -252,7 +252,7 @@ export default function GoaBookingCheckout() {
           } catch (error: any) {
             setMessage(
               error.message ||
-                "We could not confirm the payment. Please contact Stranger Trails before retrying."
+                "We could not confirm the payment. Please contact Chalo Mawa Trips before retrying."
             );
           } finally {
             setLoading(false);
@@ -563,7 +563,7 @@ export default function GoaBookingCheckout() {
           <ShieldCheck size={17} />
           Payment is subject to successful verification. Your booking is
           confirmed only after payment capture and acknowledgement by the
-          Stranger Trails organisers. Please keep your payment reference.
+          Chalo Mawa Trips organisers. Please keep your payment reference.
         </p>
       </form>
     </section>

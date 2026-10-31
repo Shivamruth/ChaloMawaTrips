@@ -188,7 +188,7 @@ export const trips: Trip[] = [
           "Free time by the beach",
           "Optional water activities through authorised operators",
           "Return and relax",
-          "Proposed Stranger Trails house party at a permitted venue"
+          "Proposed Chalo Mawa Trips house party at a permitted venue"
         ],
 
         note:
@@ -335,7 +335,7 @@ export const trips: Trip[] = [
       {
         question: "Can I join this trip solo?",
         answer:
-          "Yes. The idea behind Stranger Trails is to bring individual travellers together. You do not need to bring a friend to express interest."
+          "Yes. The idea behind Chalo Mawa Trips is to bring individual travellers together. You do not need to bring a friend to express interest."
       },
       {
         question: "Where will we stay in Goa?",

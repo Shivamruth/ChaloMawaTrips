@@ -4,9 +4,9 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "What is Stranger Trails?",
+    question: "What is Chalo Mawa Trips?",
     answer:
-      "Stranger Trails is a travel startup focused on curated group journeys for individual travellers who want to explore destinations and meet new people.",
+      "Chalo Mawa Trips is a travel startup focused on curated group journeys for individual travellers who want to explore destinations and meet new people.",
   },
   {
     question: "Can I join a trip alone?",

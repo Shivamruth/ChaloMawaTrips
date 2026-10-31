@@ -31,7 +31,7 @@ export default function HowItWorks() {
     <main className="page-container">
       <section className="page-heading">
         <p className="eyebrow">SIMPLE. THOUGHTFUL. SHARED.</p>
-        <h1>How Stranger Trails works.</h1>
+        <h1>How Chalo Mawa Trips works.</h1>
         <p>
           From discovering a destination to expressing your interest,
           getting started is simple.

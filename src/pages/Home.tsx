@@ -83,7 +83,7 @@ export default function Home() {
           </h2>
 
           <p>
-            Stranger Trails brings individual travellers together through
+            Chalo Mawa Trips brings individual travellers together through
             thoughtfully planned group journeys. Whether you're travelling
             solo or simply looking to meet new people, there's a trail waiting
             to be explored.
@@ -121,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY STRANGER TRAILS */}
+      {/* WHY Chalo Mawa Trips */}
       <section className="home-why-section">
         <div className="section-container">
           <div className="home-centered-heading">

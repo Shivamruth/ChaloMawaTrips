@@ -2,13 +2,13 @@
 export default function Privacy() {
   return (
     <main className="page-container legal-page">
-      <p className="eyebrow">STRANGER TRAILS</p>
+      <p className="eyebrow">Chalo Mawa Trips</p>
       <h1>Privacy Policy</h1>
       <p>Last updated: To be confirmed</p>
 
       <h2>1. Introduction</h2>
       <p>
-        This page will explain how Stranger Trails collects, uses, stores
+        This page will explain how Chalo Mawa Trips collects, uses, stores
         and protects personal information submitted through its website.
       </p>
 

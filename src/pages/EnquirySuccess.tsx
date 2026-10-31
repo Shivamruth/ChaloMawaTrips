@@ -30,7 +30,7 @@ export default function EnquirySuccess() {
 
         <p className="success-note">
           This is currently a frontend demonstration. Your enquiry has not
-          been saved or sent to Stranger Trails yet.
+          been saved or sent to Chalo Mawa Trips yet.
         </p>
 
         <Link to="/trips" className="btn btn-primary">

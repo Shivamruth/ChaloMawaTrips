@@ -10,7 +10,7 @@ export default function About() {
         <p className="eyebrow">THE STORY BEHIND THE TRAIL</p>
         <h1>We believe the best journeys bring people together.</h1>
         <p>
-          Stranger Trails is being built around a simple idea: you don't
+          Chalo Mawa Trips is being built around a simple idea: you don't
           need to know everyone before you travel. Sometimes, the best
           connections begin along the way.
         </p>
@@ -31,7 +31,7 @@ export default function About() {
 
         <div>
           <p>
-            Stranger Trails is a travel startup focused on curated group
+            Chalo Mawa Trips is a travel startup focused on curated group
             journeys for individual travellers. Our idea is to bring people
             together through thoughtfully planned experiences and shared
             discoveries.
@@ -48,7 +48,7 @@ export default function About() {
         <div className="section-top">
           <div>
             <p className="eyebrow">WHAT WE BELIEVE IN</p>
-            <h2>The spirit of Stranger Trails</h2>
+            <h2>The spirit of Chalo Mawa Trips</h2>
           </div>
         </div>
 

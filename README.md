@@ -1,6 +1,6 @@
-# Stranger Trails — React website
+# Chalo Mawa Trips — React website
 
-A React + TypeScript + Vite implementation of the Stranger Trails travel brand.
+A React + TypeScript + Vite implementation of the Chalo Mawa Trips travel brand.
 
 ## Requirements
 

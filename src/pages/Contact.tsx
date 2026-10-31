@@ -35,7 +35,7 @@ export default function Contact() {
         <h1>Let's start a conversation.</h1>
         <p>
           Have a question about a journey or want to know more about
-          Stranger Trails? Send us a message.
+          Chalo Mawa Trips? Send us a message.
         </p>
       </section>
 

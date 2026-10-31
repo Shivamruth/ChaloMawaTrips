@@ -157,7 +157,7 @@ export default async function handler(req: any, res: any) {
         captured: true,
         saved: false,
         error:
-          "Payment was captured, but the booking could not be found. Please contact Stranger Trails.",
+          "Payment was captured, but the booking could not be found. Please contact Chalo Mawa Trips.",
       });
     }
 
@@ -200,7 +200,7 @@ export default async function handler(req: any, res: any) {
         captured: true,
         saved: false,
         error:
-          "Payment was captured but could not be saved. Please contact Stranger Trails.",
+          "Payment was captured but could not be saved. Please contact Chalo Mawa Trips.",
       });
     }
 
@@ -249,7 +249,7 @@ export default async function handler(req: any, res: any) {
         captured: true,
         saved: false,
         error:
-          "Payment was captured but booking status could not be updated. Please contact Stranger Trails.",
+          "Payment was captured but booking status could not be updated. Please contact Chalo Mawa Trips.",
       });
     }
 
@@ -276,7 +276,7 @@ export default async function handler(req: any, res: any) {
     return res.status(500).json({
       verified: false,
       error:
-        "Unable to complete payment verification. Please contact Stranger Trails before retrying.",
+        "Unable to complete payment verification. Please contact Chalo Mawa Trips before retrying.",
     });
   }
 }

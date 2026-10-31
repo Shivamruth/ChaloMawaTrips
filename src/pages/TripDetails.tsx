@@ -1,4 +1,4 @@
-
+import GoaBookingCheckout from "../components/GoaBookingCheckout";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -355,26 +355,47 @@ export default function TripDetails() {
         </section>
       )}
 
+     
       {/* FINAL CTA */}
       <section className="trip-detail-cta">
         <p className="eyebrow">YOUR NEXT STORY COULD START HERE</p>
-        <h2>Interested in joining the trail?</h2>
-        <p>
-          Tell us you're interested. We'll share further details when the
-          journey and arrangements are finalised.
-        </p>
 
-        <Link
-          to={`/enquire/${trip.slug}`}
-          className="btn btn-primary"
-        >
-          I'm interested <ArrowRight size={18} />
-        </Link>
+        {trip.slug === "goa" ? (
+          <>
+            <h2>Come as a stranger. Leave with stories.</h2>
+            <p>
+              Your Goa adventure awaits! Reserve your place with a
+              70% advance payment.
+            </p>
 
-        <span>
-          This is an expression of interest, not a confirmed booking or
-          payment.
-        </span>
+            <GoaBookingCheckout />
+
+            <span>
+              Your booking is subject to successful payment verification
+              and confirmation by Stranger Trails.
+            </span>
+          </>
+        ) : (
+          <>
+            <h2>Interested in joining the trail?</h2>
+            <p>
+              Tell us you're interested. We'll share further details
+              when the journey and arrangements are finalised.
+            </p>
+
+            <Link
+              to={`/enquire/${trip.slug}`}
+              className="btn btn-primary"
+            >
+              I'm interested <ArrowRight size={18} />
+            </Link>
+
+            <span>
+              This is an expression of interest, not a confirmed
+              booking or payment.
+            </span>
+          </>
+        )}
       </section>
     </main>
   );

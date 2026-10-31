@@ -754,3 +754,57 @@
     transform: none;
   }
 }
+
+.goa-booking {
+  padding: 28px;
+  border: 1px solid #e5e1d8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.goa-booking form {
+  display: grid;
+  gap: 16px;
+}
+
+.goa-booking label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+  color: #103b3b;
+}
+
+.goa-booking input,
+.goa-booking select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dedbd3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.goa-payment-summary {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: #f7f0e3;
+  border-radius: 10px;
+}
+
+.goa-payment-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goa-payment-summary small,
+.goa-payment-note {
+  color: #626d68;
+  line-height: 1.6;
+}
+
+.goa-payment-message,
+.goa-payment-reference {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}

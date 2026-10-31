@@ -53,14 +53,16 @@ function calculateAge(dateOfBirth: string): number {
   if (!dateOfBirth) return -1;
 
   const birth = new Date(`${dateOfBirth}T00:00:00`);
-  const today = new Date();
+  const departure = new Date("2026-11-17T00:00:00");
 
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDifference = today.getMonth() - birth.getMonth();
+  let age = departure.getFullYear() - birth.getFullYear();
+
+  const monthDifference = departure.getMonth() - birth.getMonth();
 
   if (
     monthDifference < 0 ||
-    (monthDifference === 0 && today.getDate() < birth.getDate())
+    (monthDifference === 0 &&
+      departure.getDate() < birth.getDate())
   ) {
     age--;
   }

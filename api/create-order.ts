@@ -1,4 +1,3 @@
-
 import Razorpay from "razorpay";
 import { randomUUID } from "crypto";
 import { createClient } from "@supabase/supabase-js";
@@ -7,6 +6,39 @@ const TOTAL_PER_PERSON_PAISE = 1950000; // ₹19,500
 const ADVANCE_PER_PERSON_PAISE = 1365000; // ₹13,650
 const BALANCE_PER_PERSON_PAISE =
   TOTAL_PER_PERSON_PAISE - ADVANCE_PER_PERSON_PAISE;
+
+const BOARDING_POINT = "Miyapur, Hyderabad";
+const DEPARTURE_AT = "2026-11-17T18:00:00+05:30";
+
+function isValidDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value;
+}
+
+function ageOnDeparture(dateOfBirth: string): number {
+  const birth = new Date(`${dateOfBirth}T00:00:00.000Z`);
+  const departure = new Date(DEPARTURE_AT);
+
+  let age = departure.getUTCFullYear() - birth.getUTCFullYear();
+
+  const monthDifference =
+    departure.getUTCMonth() - birth.getUTCMonth();
+
+  if (
+    monthDifference < 0 ||
+    (monthDifference === 0 &&
+      departure.getUTCDate() < birth.getUTCDate())
+  ) {
+    age--;
+  }
+
+  return age;
+}
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
@@ -32,9 +64,18 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const { name, email, phone, travellers } = req.body ?? {};
+    const {
+      name,
+      email,
+      phone,
+      travellers,
+      traveller_details,
+      emergency_contact,
+    } = req.body ?? {};
+
     const count = Number(travellers);
 
+    // Validate lead traveller and booking information.
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -42,22 +83,98 @@ export default async function handler(req: any, res: any) {
       typeof email !== "string" ||
       email.trim().length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      typeof phone !== "string" ||
+      !phone.trim() ||
+      phone.trim().length > 20 ||
       !Number.isInteger(count) ||
       count < 1 ||
-      count > 12 ||
-      (phone !== undefined &&
-        phone !== null &&
-        (typeof phone !== "string" || phone.trim().length > 20))
+      count > 12
     ) {
       return res.status(400).json({
-        error: "Enter a valid name, email, phone and traveller count (1–12).",
+        error: "Enter valid contact details and a traveller count between 1 and 12.",
+      });
+    }
+
+    // Validate traveller details.
+    if (
+      !Array.isArray(traveller_details) ||
+      traveller_details.length !== count
+    ) {
+      return res.status(400).json({
+        error: "Please provide details for every traveller.",
+      });
+    }
+
+    const validatedTravellers = [];
+
+    for (let i = 0; i < traveller_details.length; i++) {
+      const traveller = traveller_details[i];
+
+      if (
+        !traveller ||
+        typeof traveller.name !== "string" ||
+        !traveller.name.trim() ||
+        traveller.name.trim().length > 120 ||
+        !isValidDate(traveller.dateOfBirth)
+      ) {
+        return res.status(400).json({
+          error: `Please enter a valid name and date of birth for Traveller ${i + 1}.`,
+        });
+      }
+
+      const age = ageOnDeparture(traveller.dateOfBirth);
+
+      if (age < 20 || age > 35) {
+        return res.status(400).json({
+          error: `Traveller ${i + 1} must be between 20 and 35 years old on the departure date.`,
+        });
+      }
+
+      const medicalInfo =
+        typeof traveller.medicalInfo === "string"
+          ? traveller.medicalInfo.trim()
+          : "";
+
+      if (medicalInfo.length > 1000) {
+        return res.status(400).json({
+          error: `Medical information for Traveller ${i + 1} is too long.`,
+        });
+      }
+
+      validatedTravellers.push({
+        name: traveller.name.trim(),
+        dateOfBirth: traveller.dateOfBirth,
+        medicalInfo,
+      });
+    }
+
+    // Validate emergency contact.
+    if (
+      !emergency_contact ||
+      typeof emergency_contact.name !== "string" ||
+      !emergency_contact.name.trim() ||
+      emergency_contact.name.trim().length > 120 ||
+      typeof emergency_contact.relationship !== "string" ||
+      !emergency_contact.relationship.trim() ||
+      emergency_contact.relationship.trim().length > 80 ||
+      typeof emergency_contact.phone !== "string" ||
+      !emergency_contact.phone.trim() ||
+      emergency_contact.phone.trim().length > 20
+    ) {
+      return res.status(400).json({
+        error: "Please provide valid emergency contact details.",
       });
     }
 
     const customerName = name.trim();
     const customerEmail = email.trim().toLowerCase();
-    const customerPhone =
-      typeof phone === "string" ? phone.trim() : "";
+    const customerPhone = phone.trim();
+
+    const validatedEmergencyContact = {
+      name: emergency_contact.name.trim(),
+      relationship: emergency_contact.relationship.trim(),
+      phone: emergency_contact.phone.trim(),
+    };
 
     // All prices are calculated on the server.
     const totalAmount = TOTAL_PER_PERSON_PAISE * count;
@@ -80,7 +197,7 @@ export default async function handler(req: any, res: any) {
       key_secret: razorpayKeySecret,
     });
 
-    // Create the Razorpay order.
+    // Create Razorpay order for the 70% advance.
     const order = await razorpay.orders.create({
       amount: advanceAmount,
       currency: "INR",
@@ -95,14 +212,14 @@ export default async function handler(req: any, res: any) {
       },
     });
 
-    // Save the pending booking before opening Checkout.
+    // Save booking and traveller information in Supabase.
     const { data: booking, error: bookingError } = await supabase
       .from("trip_bookings")
       .insert({
         trip_slug: "goa",
         customer_name: customerName,
         customer_email: customerEmail,
-        customer_phone: customerPhone || null,
+        customer_phone: customerPhone,
         travellers: count,
         currency: "INR",
         total_amount_paise: totalAmount,
@@ -111,16 +228,24 @@ export default async function handler(req: any, res: any) {
         razorpay_order_id: order.id,
         booking_status: "pending_payment",
         payment_status: "created",
+
+        // Additional booking information.
+        traveller_details: validatedTravellers,
+        emergency_contact: validatedEmergencyContact,
+        boarding_point: BOARDING_POINT,
+        departure_at: DEPARTURE_AT,
       })
       .select("id")
       .single();
 
     if (bookingError || !booking) {
-      console.error("Pending booking could not be saved:", bookingError?.code);
+      console.error(
+        "Pending booking could not be saved:",
+        bookingError?.code || "unknown"
+      );
 
       return res.status(500).json({
-        error:
-          "We could not save your booking details. Please try again later.",
+        error: "We could not save your booking details. Please try again later.",
       });
     }
 

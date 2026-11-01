@@ -3,9 +3,7 @@ import Razorpay from "razorpay";
 import { randomUUID } from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const TOTAL_PER_PERSON_PAISE = 1950000; // ₹19,500
-const ADVANCE_PER_PERSON_PAISE = 1365000; // ₹13,650
-const BALANCE_PER_PERSON_PAISE = 585000; // ₹5,850
+const PRICE_PER_PERSON_PAISE = 1799900; // ₹17,999
 
 const BOARDING_POINT = "Miyapur, Hyderabad";
 const DEPARTURE_AT = "2026-11-17T18:00:00+05:30";
@@ -48,21 +46,18 @@ function ageOnDeparture(dateOfBirth: string): number {
 }
 
 export default async function handler(req: any, res: any) {
-  // Only POST requests are allowed.
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "Method not allowed",
     });
   }
 
-  // Read server-side environment variables.
   const razorpayKeyId = process.env.RAZORPAY_KEY_ID;
   const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET;
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseServiceKey =
     process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  // Check configuration without exposing secret values.
   const missingVariables = [];
 
   if (!razorpayKeyId) missingVariables.push("RAZORPAY_KEY_ID");
@@ -95,7 +90,6 @@ export default async function handler(req: any, res: any) {
 
     const count = Number(travellers);
 
-    // Validate lead traveller details.
     if (
       typeof name !== "string" ||
       !name.trim() ||
@@ -116,7 +110,6 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Validate all traveller details.
     if (
       !Array.isArray(traveller_details) ||
       traveller_details.length !== count
@@ -169,7 +162,6 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Validate emergency contact.
     if (
       !emergency_contact ||
       typeof emergency_contact.name !== "string" ||
@@ -197,12 +189,11 @@ export default async function handler(req: any, res: any) {
       phone: emergency_contact.phone.trim(),
     };
 
-    // Calculate all amounts on the server.
-    const totalAmount = TOTAL_PER_PERSON_PAISE * count;
-    const advanceAmount = ADVANCE_PER_PERSON_PAISE * count;
-    const balanceAmount = BALANCE_PER_PERSON_PAISE * count;
+    // Full payment: ₹17,999 per traveller.
+    const totalAmount = PRICE_PER_PERSON_PAISE * count;
+    const advanceAmount = totalAmount;
+    const balanceAmount = 0;
 
-    // Initialize Supabase using the server-only service role key.
     const supabase = createClient(
       supabaseUrl!,
       supabaseServiceKey!,
@@ -214,18 +205,17 @@ export default async function handler(req: any, res: any) {
       }
     );
 
-    // Initialize Razorpay using the matching server-side key pair.
     const razorpay = new Razorpay({
       key_id: razorpayKeyId!,
       key_secret: razorpayKeySecret!,
     });
 
-    // Create Razorpay order for the 70% advance.
+    // Create Razorpay order for the complete trip amount.
     let order;
 
     try {
       order = await razorpay.orders.create({
-        amount: advanceAmount,
+        amount: totalAmount,
         currency: "INR",
         receipt: `goa_${randomUUID().replace(/-/g, "").slice(0, 24)}`,
         notes: {
@@ -234,7 +224,7 @@ export default async function handler(req: any, res: any) {
           customer_email: customerEmail.slice(0, 100),
           customer_phone: customerPhone.slice(0, 20),
           travellers: String(count),
-          payment_type: "70_percent_advance",
+          payment_type: "full_payment",
         },
       });
     } catch (razorpayError: any) {
@@ -242,7 +232,6 @@ export default async function handler(req: any, res: any) {
       const errorCode = razorpayError?.error?.code;
       const description = razorpayError?.error?.description;
 
-      // Log diagnostic information, never credentials.
       console.error("Razorpay order creation failed:", {
         statusCode,
         errorCode,
@@ -261,7 +250,6 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Save the pending booking and traveller information.
     const { data: booking, error: bookingError } = await supabase
       .from("trip_bookings")
       .insert({
@@ -297,7 +285,6 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Return the order details to the frontend.
     return res.status(200).json({
       booking_id: booking.id,
       order_id: order.id,

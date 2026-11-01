@@ -3,9 +3,7 @@ import Razorpay from "razorpay";
 import { createHmac, timingSafeEqual } from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const PRICE_PER_PERSON_PAISE = 1950000; // ₹19,500
-const ADVANCE_PER_PERSON_PAISE = 1365000; // ₹13,650
-const BALANCE_PER_PERSON_PAISE = 585000; // ₹5,850
+const PRICE_PER_PERSON_PAISE = 1799900;
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
@@ -23,18 +21,12 @@ export default async function handler(req: any, res: any) {
     typeof razorpay_payment_id !== "string" ||
     typeof razorpay_signature !== "string" ||
     !razorpay_order_id ||
-    !razorpay_payment_id
+    !razorpay_payment_id ||
+    !/^[a-f0-9]{64}$/i.test(razorpay_signature)
   ) {
     return res.status(400).json({
       verified: false,
-      error: "Missing payment verification fields.",
-    });
-  }
-
-  if (!/^[a-f0-9]{64}$/i.test(razorpay_signature)) {
-    return res.status(400).json({
-      verified: false,
-      error: "Invalid payment signature format.",
+      error: "Invalid or missing payment verification fields.",
     });
   }
 
@@ -51,7 +43,7 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    // 1. Verify Razorpay checkout signature.
+    // Verify Razorpay Checkout signature.
     const expectedSignature = createHmac("sha256", keySecret)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
@@ -74,7 +66,7 @@ export default async function handler(req: any, res: any) {
       key_secret: keySecret,
     });
 
-    // 2. Fetch payment and order independently from Razorpay.
+    // Fetch payment and order directly from Razorpay.
     const [payment, order] = await Promise.all([
       razorpay.payments.fetch(razorpay_payment_id),
       razorpay.orders.fetch(razorpay_order_id),
@@ -84,6 +76,7 @@ export default async function handler(req: any, res: any) {
       payment.order_id !== razorpay_order_id ||
       order.id !== razorpay_order_id ||
       order.currency !== "INR" ||
+      payment.currency !== "INR" ||
       order.notes?.trip_slug !== "goa"
     ) {
       return res.status(400).json({
@@ -92,7 +85,6 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // 3. Validate traveller count and expected payment.
     const travellers = Number(order.notes?.travellers);
 
     if (
@@ -106,18 +98,51 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    const expectedTotal = PRICE_PER_PERSON_PAISE * travellers;
-    const expectedAdvance = ADVANCE_PER_PERSON_PAISE * travellers;
-    const expectedBalance = BALANCE_PER_PERSON_PAISE * travellers;
+    // Load the original booking from Supabase.
+    const supabase = createClient(
+      supabaseUrl,
+      supabaseServiceKey,
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      }
+    );
 
+    const { data: booking, error: bookingError } = await supabase
+      .from("trip_bookings")
+      .select("*")
+      .eq("razorpay_order_id", razorpay_order_id)
+      .maybeSingle();
+
+    if (bookingError) throw bookingError;
+
+    if (!booking) {
+      return res.status(404).json({
+        verified: true,
+        captured: payment.status === "captured",
+        saved: false,
+        error:
+          "We could not find the booking for this payment. Please contact Chalo Mawa Trips.",
+      });
+    }
+
+    const expectedTotal = PRICE_PER_PERSON_PAISE * travellers;
+
+    // Validate the order and payment against the saved booking.
     if (
-      order.amount !== expectedAdvance ||
-      payment.amount !== expectedAdvance ||
-      payment.currency !== "INR"
+      booking.trip_slug !== "goa" ||
+      Number(booking.travellers) !== travellers ||
+      Number(booking.total_amount_paise) !== expectedTotal ||
+      Number(booking.advance_amount_paise) !== expectedTotal ||
+      Number(booking.balance_amount_paise) !== 0 ||
+      Number(order.amount) !== expectedTotal ||
+      Number(payment.amount) !== expectedTotal
     ) {
       return res.status(400).json({
         verified: false,
-        error: "Payment amount does not match the booking.",
+        error: "The full payment amount does not match the saved booking.",
       });
     }
 
@@ -130,52 +155,9 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // 4. Connect to Supabase.
-    const supabase = createClient(
-      supabaseUrl,
-      supabaseServiceKey,
-      {
-        auth: {
-          autoRefreshToken: false,
-          persistSession: false,
-        },
-      }
-    );
+    const now = new Date().toISOString();
 
-    // 5. Find the original booking.
-    const { data: booking, error: bookingError } = await supabase
-      .from("trip_bookings")
-      .select("*")
-      .eq("razorpay_order_id", razorpay_order_id)
-      .single();
-
-    if (bookingError || !booking) {
-      console.error("Booking lookup failed:", bookingError?.code);
-
-      return res.status(404).json({
-        verified: true,
-        captured: true,
-        saved: false,
-        error:
-          "Payment was captured, but the booking could not be found. Please contact Chalo Mawa Trips.",
-      });
-    }
-
-    // 6. Match payment with saved booking.
-    if (
-      booking.trip_slug !== "goa" ||
-      booking.travellers !== travellers ||
-      Number(booking.total_amount_paise) !== expectedTotal ||
-      Number(booking.advance_amount_paise) !== expectedAdvance ||
-      Number(booking.balance_amount_paise) !== expectedBalance
-    ) {
-      return res.status(400).json({
-        verified: false,
-        error: "Saved booking details do not match the payment.",
-      });
-    }
-
-    // 7. Insert captured payment.
+    // Save the captured payment.
     const { error: paymentInsertError } = await supabase
       .from("booking_payments")
       .insert({
@@ -186,7 +168,7 @@ export default async function handler(req: any, res: any) {
         currency: payment.currency,
         payment_status: "captured",
         signature_verified: true,
-        captured_at: new Date().toISOString(),
+        captured_at: now,
       });
 
     if (paymentInsertError && paymentInsertError.code !== "23505") {
@@ -204,14 +186,15 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // 8. Check duplicate payment IDs.
+    // A duplicate payment ID is acceptable only if it belongs
+    // to this same booking and is already captured.
     if (paymentInsertError?.code === "23505") {
       const { data: existingPayment, error: existingError } =
         await supabase
           .from("booking_payments")
           .select("id, booking_id, razorpay_order_id, payment_status")
           .eq("razorpay_payment_id", razorpay_payment_id)
-          .single();
+          .maybeSingle();
 
       if (
         existingError ||
@@ -227,10 +210,7 @@ export default async function handler(req: any, res: any) {
       }
     }
 
-    // 9. Update payment status.
-    // Booking remains pending until organiser acknowledgement.
-    const now = new Date().toISOString();
-
+    // Record payment capture. Organisers must still confirm the booking.
     const { error: updateError } = await supabase
       .from("trip_bookings")
       .update({
@@ -242,14 +222,14 @@ export default async function handler(req: any, res: any) {
       .eq("razorpay_order_id", razorpay_order_id);
 
     if (updateError) {
-      console.error("Booking payment update failed:", updateError.code);
+      console.error("Booking update failed:", updateError.code);
 
       return res.status(500).json({
         verified: true,
         captured: true,
         saved: false,
         error:
-          "Payment was captured but booking status could not be updated. Please contact Chalo Mawa Trips.",
+          "Payment was captured but the booking could not be updated. Please contact Chalo Mawa Trips.",
       });
     }
 
@@ -265,13 +245,13 @@ export default async function handler(req: any, res: any) {
       booking_status: "pending_payment",
       payment_status: "captured",
       message:
-        "Advance payment saved successfully. Booking is awaiting organiser acknowledgement.",
+        "Full payment verified and saved. Your booking is awaiting organiser confirmation.",
     });
   } catch (error: any) {
-    console.error(
-      "Payment verification error:",
-      error?.statusCode || error?.code || "unknown"
-    );
+    console.error("Payment verification error:", {
+      statusCode: error?.statusCode,
+      code: error?.code,
+    });
 
     return res.status(500).json({
       verified: false,

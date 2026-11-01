@@ -9,13 +9,19 @@ export const config = {
   },
 };
 
-const supabaseUrl = process.env.SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET!;
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-const EXPECTED_ADVANCE_PAISE = 1365000;
+const supabase =
+  supabaseUrl && supabaseServiceKey
+    ? createClient(supabaseUrl, supabaseServiceKey, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      })
+    : null;
 
 async function getRawBody(req: VercelRequest): Promise<Buffer> {
   const chunks: Buffer[] = [];
@@ -58,10 +64,11 @@ export default async function handler(
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  if (!supabaseUrl || !supabaseServiceKey || !webhookSecret) {
+  if (!supabase || !webhookSecret) {
     console.error("Webhook environment variables are missing.");
+
     return res.status(500).json({
-      error: "Webhook server configuration is incomplete",
+      error: "Webhook server configuration is incomplete.",
     });
   }
 
@@ -69,40 +76,40 @@ export default async function handler(
   let eventType = "";
 
   try {
-    // Read the original request bytes for signature verification.
     const rawBody = await getRawBody(req);
-
     const signature = req.headers["x-razorpay-signature"];
 
     if (typeof signature !== "string") {
       return res.status(400).json({
-        error: "Missing webhook signature",
+        error: "Missing webhook signature.",
       });
     }
 
     if (!verifyWebhookSignature(rawBody, signature)) {
       return res.status(401).json({
-        error: "Invalid webhook signature",
+        error: "Invalid webhook signature.",
       });
     }
 
     const event = JSON.parse(rawBody.toString("utf8"));
-
     eventType = event.event;
 
     const headerEventId = req.headers["x-razorpay-event-id"];
+
     eventId =
       typeof headerEventId === "string"
         ? headerEventId
-        : event.id;
+        : typeof event.id === "string"
+          ? event.id
+          : "";
 
     if (!eventId || !eventType) {
       return res.status(400).json({
-        error: "Missing event ID or event type",
+        error: "Missing event ID or event type.",
       });
     }
 
-    // Check whether this event has already been processed.
+    // Check for an already completed event.
     const { data: existingEvent, error: lookupError } = await supabase
       .from("razorpay_webhook_events")
       .select("processing_status")
@@ -118,9 +125,9 @@ export default async function handler(
       });
     }
 
-    // Create the event record, or reuse an earlier failed record.
+    // Insert a new event or reset a previously failed event for retry.
     if (!existingEvent) {
-      const { error: insertEventError } = await supabase
+      const { error } = await supabase
         .from("razorpay_webhook_events")
         .insert({
           razorpay_event_id: eventId,
@@ -128,19 +135,18 @@ export default async function handler(
           processing_status: "received",
         });
 
-      if (insertEventError) {
-        // Another request may have inserted this event simultaneously.
-        if (insertEventError.code === "23505") {
-          return res.status(200).json({
-            received: true,
-            duplicate: true,
+      if (error) {
+        if (error.code === "23505") {
+          // Another request may be processing this event concurrently.
+          return res.status(500).json({
+            error: "Webhook event is already being processed. Retry later.",
           });
         }
 
-        throw insertEventError;
+        throw error;
       }
     } else {
-      const { error: retryError } = await supabase
+      const { error } = await supabase
         .from("razorpay_webhook_events")
         .update({
           processing_status: "received",
@@ -148,7 +154,7 @@ export default async function handler(
         })
         .eq("razorpay_event_id", eventId);
 
-      if (retryError) throw retryError;
+      if (error) throw error;
     }
 
     // PAYMENT CAPTURED
@@ -156,22 +162,21 @@ export default async function handler(
       const payment = event.payload?.payment?.entity;
 
       if (!payment?.id || !payment?.order_id) {
-        throw new Error("Payment details are missing from the event.");
+        throw new Error("Payment details are missing.");
       }
 
       if (
-        payment.amount !== EXPECTED_ADVANCE_PAISE ||
         payment.currency !== "INR" ||
-        payment.status !== "captured"
+        payment.status !== "captured" ||
+        !Number.isInteger(Number(payment.amount))
       ) {
-        throw new Error("Payment amount, currency, or status is invalid.");
+        throw new Error("Payment currency, amount, or status is invalid.");
       }
 
-      // Find the booking associated with this Razorpay order.
       const { data: booking, error: bookingError } = await supabase
         .from("trip_bookings")
         .select(
-          "id, advance_amount_paise, razorpay_order_id, payment_status"
+          "id, trip_slug, travellers, total_amount_paise, advance_amount_paise, balance_amount_paise, razorpay_order_id, payment_status"
         )
         .eq("razorpay_order_id", payment.order_id)
         .maybeSingle();
@@ -182,11 +187,23 @@ export default async function handler(
         throw new Error("No booking found for this Razorpay order.");
       }
 
-      if (booking.advance_amount_paise !== payment.amount) {
-        throw new Error("Payment does not match the booking advance.");
+      const expectedTotal = 1799900 * Number(booking.travellers);
+
+      if (
+        booking.trip_slug !== "goa" ||
+        !Number.isInteger(Number(booking.travellers)) ||
+        Number(booking.travellers) < 1 ||
+        Number(booking.travellers) > 12 ||
+        Number(booking.total_amount_paise) !== expectedTotal ||
+        Number(booking.advance_amount_paise) !== expectedTotal ||
+        Number(booking.balance_amount_paise) !== 0 ||
+        Number(payment.amount) !== expectedTotal
+      ) {
+        throw new Error("Captured payment does not match the full booking amount.");
       }
 
-      // Save or update the payment record.
+      const now = new Date().toISOString();
+
       const { error: paymentError } = await supabase
         .from("booking_payments")
         .upsert(
@@ -198,7 +215,7 @@ export default async function handler(
             currency: payment.currency,
             payment_status: "captured",
             signature_verified: true,
-            captured_at: new Date().toISOString(),
+            captured_at: now,
           },
           {
             onConflict: "razorpay_payment_id",
@@ -207,13 +224,12 @@ export default async function handler(
 
       if (paymentError) throw paymentError;
 
-      // Record the captured advance.
-      // Do not mark the trip booking as confirmed automatically.
       const { error: updateBookingError } = await supabase
         .from("trip_bookings")
         .update({
           payment_status: "captured",
-          payment_captured_at: new Date().toISOString(),
+          payment_captured_at: now,
+          updated_at: now,
         })
         .eq("id", booking.id);
 
@@ -237,32 +253,48 @@ export default async function handler(
       if (bookingError) throw bookingError;
 
       if (booking) {
-        const { error: paymentError } = await supabase
-          .from("booking_payments")
-          .upsert(
-            {
-              booking_id: booking.id,
-              razorpay_order_id: payment.order_id,
-              razorpay_payment_id: payment.id,
-              amount_paise: payment.amount,
-              currency: payment.currency || "INR",
-              payment_status: "failed",
-              signature_verified: true,
-              captured_at: null,
-            },
-            {
-              onConflict: "razorpay_payment_id",
-            }
-          );
+        // Check whether this payment ID has already been captured.
+        const { data: existingPayment, error: existingPaymentError } =
+          await supabase
+            .from("booking_payments")
+            .select("payment_status")
+            .eq("razorpay_payment_id", payment.id)
+            .maybeSingle();
 
-        if (paymentError) throw paymentError;
+        if (existingPaymentError) throw existingPaymentError;
 
-        // Never overwrite a previously captured payment with "failed".
-        if (booking.payment_status !== "captured") {
+        if (existingPayment?.payment_status !== "captured") {
+          const { error: paymentError } = await supabase
+            .from("booking_payments")
+            .upsert(
+              {
+                booking_id: booking.id,
+                razorpay_order_id: payment.order_id,
+                razorpay_payment_id: payment.id,
+                amount_paise: Number(payment.amount) || 0,
+                currency: payment.currency || "INR",
+                payment_status: "failed",
+                signature_verified: true,
+                captured_at: null,
+              },
+              {
+                onConflict: "razorpay_payment_id",
+              }
+            );
+
+          if (paymentError) throw paymentError;
+        }
+
+        // Never downgrade a booking whose payment is already captured.
+        if (
+          booking.payment_status !== "captured" &&
+          existingPayment?.payment_status !== "captured"
+        ) {
           const { error: updateError } = await supabase
             .from("trip_bookings")
             .update({
               payment_status: "failed",
+              updated_at: new Date().toISOString(),
             })
             .eq("id", booking.id);
 
@@ -271,20 +303,16 @@ export default async function handler(
       }
     }
 
-    // These events are acknowledged and recorded.
-    // They do not independently confirm or change the trip payment.
+    // Acknowledge these events; they do not independently confirm bookings.
     else if (
       eventType === "order.paid" ||
       eventType === "refund.created"
     ) {
-      console.log("Webhook event recorded:", eventType);
-    }
-
-    else {
+      console.log("Razorpay event received:", eventType);
+    } else {
       console.log("Unhandled Razorpay event:", eventType);
     }
 
-    // Mark event as successfully processed.
     const { error: processedError } = await supabase
       .from("razorpay_webhook_events")
       .update({
@@ -301,23 +329,25 @@ export default async function handler(
       event: eventType,
     });
   } catch (error: any) {
-    console.error("Razorpay webhook processing error:", error);
+    console.error("Razorpay webhook processing error:", {
+      message: error?.message,
+      code: error?.code,
+    });
 
-    if (eventId) {
+    if (eventId && supabase) {
       await supabase
         .from("razorpay_webhook_events")
         .update({
           processing_status: "failed",
-          error_message: String(error?.message || "Unknown error").slice(
-            0,
-            1000
-          ),
+          error_message: String(
+            error?.message || "Unknown error"
+          ).slice(0, 1000),
         })
         .eq("razorpay_event_id", eventId);
     }
 
     return res.status(500).json({
-      error: "Webhook processing failed",
+      error: "Webhook processing failed.",
     });
   }
 }

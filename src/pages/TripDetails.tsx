@@ -1,5 +1,4 @@
 
-import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -23,7 +22,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import GoaBookingCheckout from "../components/GoaBookingCheckout";
 import { trips } from "../data/trips";
 import "../Styles/TripDetails.css";
 
@@ -61,30 +59,63 @@ const goaPlaces = [
 ];
 
 const goaExperiences = [
-  { icon: <Users size={25} />, title: "20+ People", description: "Meet new people and make memories together." },
-  { icon: <BedDouble size={25} />, title: "Premium Stays", description: "Relax and recharge during your getaway." },
-  { icon: <Bus size={25} />, title: "Comfortable Travel", description: "Travel together from Hyderabad to Goa." },
-  { icon: <PartyPopper size={25} />, title: "Club Nights", description: "Enjoy music, nightlife and beach parties." },
-  { icon: <Waves size={25} />, title: "Poolside Fun", description: "Make time for a little fun and relaxation." },
-  { icon: <Bike size={25} />, title: "Bike Trip", description: "Explore Goa and enjoy the ride." },
-  { icon: <Martini size={25} />, title: "House Party", description: "A private-venue house party experience." },
-  { icon: <Utensils size={25} />, title: "Food Included", description: "Breakfast, lunch and dinner as advertised." },
+  {
+    icon: <Users size={25} />,
+    title: "20+ People",
+    description: "Meet new people and make memories together.",
+  },
+  {
+    icon: <BedDouble size={25} />,
+    title: "Premium Stays",
+    description: "Relax and recharge during your getaway.",
+  },
+  {
+    icon: <Bus size={25} />,
+    title: "Comfortable Travel",
+    description: "Travel together from Hyderabad to Goa.",
+  },
+  {
+    icon: <PartyPopper size={25} />,
+    title: "Club Nights",
+    description: "Enjoy music, nightlife and beach parties.",
+  },
+  {
+    icon: <Waves size={25} />,
+    title: "Poolside Fun",
+    description: "Make time for a little fun and relaxation.",
+  },
+  {
+    icon: <Bike size={25} />,
+    title: "Bike Trip",
+    description: "Explore Goa and enjoy the ride.",
+  },
+  {
+    icon: <Martini size={25} />,
+    title: "House Party",
+    description: "A private-venue house party experience.",
+  },
+  {
+    icon: <Utensils size={25} />,
+    title: "Food Included",
+    description: "Breakfast, lunch and dinner as advertised.",
+  },
 ];
 
 export default function TripDetails() {
   const { slug } = useParams();
-  const trip = trips.find((item) => item.slug === slug);
 
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [showBookingForm, setShowBookingForm] = useState(false);
+  const trip = trips.find((item) => item.slug === slug);
 
   if (!trip) {
     return (
       <main className="empty-state page-container">
         <h2>Trip not found</h2>
+
         <p>We couldn't find the journey you're looking for.</p>
+
         <Link to="/trips" className="btn btn-primary">
-          <ArrowLeft size={18} /> Explore trips
+          <ArrowLeft size={18} />
+          Explore trips
         </Link>
       </main>
     );
@@ -96,8 +127,10 @@ export default function TripDetails() {
     <main className={`trip-details-page ${isGoa ? "goa-details-page" : ""}`}>
       <div className="trip-details-container">
 
+        {/* BACK LINK */}
         <Link to="/trips" className="back-link">
-          <ArrowLeft size={17} /> Back to trips
+          <ArrowLeft size={17} />
+          Back to trips
         </Link>
 
         {/* HERO */}
@@ -107,14 +140,13 @@ export default function TripDetails() {
           <div className="trip-detail-overlay">
             <span className="trip-status">{trip.status}</span>
 
-            <p className="eyebrow">
-              CHALOMAWATRIP PRESENTS
-            </p>
+            <p className="eyebrow">CHALOMAWATRIP PRESENTS</p>
 
             <h1>{isGoa ? "Goa Getaway" : trip.name}</h1>
 
             <p className="hero-destination">
-              <MapPin size={18} /> {trip.destination}
+              <MapPin size={18} />
+              {trip.destination}
             </p>
 
             {isGoa && (
@@ -126,7 +158,8 @@ export default function TripDetails() {
             )}
 
             <a href="#trip-booking" className="hero-book-button">
-              Explore this trip <ArrowRight size={18} />
+              Explore this trip
+              <ArrowRight size={18} />
             </a>
           </div>
 
@@ -163,7 +196,9 @@ export default function TripDetails() {
             <div>
               <Clock size={22} />
               <span>Duration</span>
-              <strong>{isGoa ? "4 Nights / 5 Days" : trip.duration}</strong>
+              <strong>
+                {isGoa ? "4 Nights / 5 Days" : trip.duration}
+              </strong>
             </div>
 
             <div>
@@ -195,7 +230,9 @@ export default function TripDetails() {
           <section className="goa-experiences-section">
             <div className="trip-section-heading">
               <p className="eyebrow">MORE THAN JUST SIGHTSEEING</p>
+
               <h2>What makes this getaway special?</h2>
+
               <p>
                 From comfortable travel to beach parties, here's a glimpse
                 of the experiences featured in our Goa getaway.
@@ -204,9 +241,16 @@ export default function TripDetails() {
 
             <div className="goa-experiences-grid">
               {goaExperiences.map((experience) => (
-                <article className="goa-experience-card" key={experience.title}>
-                  <div className="goa-experience-icon">{experience.icon}</div>
+                <article
+                  className="goa-experience-card"
+                  key={experience.title}
+                >
+                  <div className="goa-experience-icon">
+                    {experience.icon}
+                  </div>
+
                   <h3>{experience.title}</h3>
+
                   <p>{experience.description}</p>
                 </article>
               ))}
@@ -219,7 +263,9 @@ export default function TripDetails() {
           <section className="goa-places-section">
             <div className="trip-section-heading">
               <p className="eyebrow">PLACES TO EXPLORE</p>
+
               <h2>Goa is calling. Are you coming?</h2>
+
               <p>
                 Discover beaches, waterfalls, heritage spots and colourful streets.
               </p>
@@ -229,7 +275,12 @@ export default function TripDetails() {
               {goaPlaces.map((place, index) => (
                 <article className="goa-place-card" key={place.name}>
                   <div className="goa-place-image">
-                    <img src={place.image} alt={place.name} loading="lazy" />
+                    <img
+                      src={place.image}
+                      alt={place.name}
+                      loading="lazy"
+                    />
+
                     <span className="goa-place-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -269,8 +320,10 @@ export default function TripDetails() {
         </section>
 
         {/* TRAVEL OVERVIEW */}
-        {(trip.departureCity || trip.proposedTravelPeriod ||
-          trip.groupSize || trip.accommodation) && (
+        {(trip.departureCity ||
+          trip.proposedTravelPeriod ||
+          trip.groupSize ||
+          trip.accommodation) && (
           <section className="trip-detail-section trip-overview-section">
             <div className="trip-section-heading">
               <p className="eyebrow">BEFORE YOU GO</p>
@@ -313,7 +366,7 @@ export default function TripDetails() {
           </section>
         )}
 
-        {/* COLLAPSIBLE ITINERARY */}
+        {/* ITINERARY */}
         {trip.itinerary && trip.itinerary.length > 0 && (
           <section className="trip-detail-section compact-section">
             <details className="trip-expandable">
@@ -323,6 +376,7 @@ export default function TripDetails() {
                   <h2>Explore the journey, day by day</h2>
                   <p>Open to view the complete itinerary.</p>
                 </div>
+
                 <ChevronDown className="expand-icon" />
               </summary>
 
@@ -332,6 +386,7 @@ export default function TripDetails() {
                     <article className="itinerary-card" key={day.day}>
                       <div className="itinerary-day">
                         <span>{day.day}</span>
+
                         {index !== trip.itinerary!.length - 1 && (
                           <div className="itinerary-line" />
                         )}
@@ -353,6 +408,7 @@ export default function TripDetails() {
                                   alt={photo.alt}
                                   loading="lazy"
                                 />
+
                                 <figcaption>{photo.place}</figcaption>
                               </figure>
                             ))}
@@ -361,6 +417,7 @@ export default function TripDetails() {
 
                         <div className="itinerary-activities">
                           <h4>What's planned</h4>
+
                           <ul>
                             {day.activities.map((activity, activityIndex) => (
                               <li key={activityIndex}>
@@ -391,7 +448,7 @@ export default function TripDetails() {
           </section>
         )}
 
-        {/* COLLAPSIBLE FOOD PLAN */}
+        {/* FOOD PLAN */}
         {trip.foodPlan && trip.foodPlan.length > 0 && (
           <section className="trip-detail-section compact-section">
             <details className="trip-expandable">
@@ -401,6 +458,7 @@ export default function TripDetails() {
                   <h2>Food along the way</h2>
                   <p>Open to view the current food plan.</p>
                 </div>
+
                 <ChevronDown className="expand-icon" />
               </summary>
 
@@ -424,7 +482,7 @@ export default function TripDetails() {
           </section>
         )}
 
-        {/* COLLAPSIBLE INCLUSIONS */}
+        {/* INCLUSIONS AND EXCLUSIONS */}
         {(trip.proposedInclusions || trip.potentialExclusions) && (
           <section className="trip-detail-section compact-section">
             <details className="trip-expandable">
@@ -434,6 +492,7 @@ export default function TripDetails() {
                   <h2>What's in the plan?</h2>
                   <p>Open to view proposed inclusions and exclusions.</p>
                 </div>
+
                 <ChevronDown className="expand-icon" />
               </summary>
 
@@ -448,6 +507,7 @@ export default function TripDetails() {
                   {trip.proposedInclusions && (
                     <div className="package-list-card">
                       <h3>Proposed inclusions</h3>
+
                       <ul>
                         {trip.proposedInclusions.map((item, index) => (
                           <li key={index}>
@@ -462,6 +522,7 @@ export default function TripDetails() {
                   {trip.potentialExclusions && (
                     <div className="package-list-card exclusion-card">
                       <h3>Potential exclusions</h3>
+
                       <ul>
                         {trip.potentialExclusions.map((item, index) => (
                           <li key={index}>
@@ -478,7 +539,7 @@ export default function TripDetails() {
           </section>
         )}
 
-        {/* COLLAPSIBLE IMPORTANT INFORMATION */}
+        {/* IMPORTANT INFORMATION */}
         {trip.importantInformation &&
           trip.importantInformation.length > 0 && (
             <section className="trip-detail-section compact-section">
@@ -489,6 +550,7 @@ export default function TripDetails() {
                     <h2>Important information</h2>
                     <p>Open to read the important travel details.</p>
                   </div>
+
                   <ChevronDown className="expand-icon" />
                 </summary>
 
@@ -506,46 +568,7 @@ export default function TripDetails() {
             </section>
           )}
 
-        {/* FAQ */}
-        {trip.faqs && trip.faqs.length > 0 && (
-          <section className="trip-detail-section trip-faq-section">
-            <div className="trip-section-heading">
-              <p className="eyebrow">GOT QUESTIONS?</p>
-              <h2>Frequently asked questions</h2>
-            </div>
-
-            <div className="trip-faq-list">
-              {trip.faqs.map((faq, index) => (
-                <article className="trip-faq-item" key={index}>
-                  <button
-                    type="button"
-                    className="trip-faq-question"
-                    onClick={() =>
-                      setOpenFaq(openFaq === index ? null : index)
-                    }
-                    aria-expanded={openFaq === index}
-                  >
-                    <span>{faq.question}</span>
-                    <ChevronDown
-                      size={20}
-                      className={
-                        openFaq === index ? "faq-chevron open" : "faq-chevron"
-                      }
-                    />
-                  </button>
-
-                  {openFaq === index && (
-                    <div className="trip-faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* BOOKING */}
+        {/* BOOKING CTA */}
         <section className="trip-detail-cta" id="trip-booking">
           <div className="booking-cta-decoration">
             <Sparkles size={24} />
@@ -562,25 +585,15 @@ export default function TripDetails() {
                 Your Goa getaway awaits. Ready to reserve your place?
               </p>
 
-              <button
-                type="button"
-                className="booking-toggle-button"
-                onClick={() => setShowBookingForm((previous) => !previous)}
-                aria-expanded={showBookingForm}
-              >
-                {showBookingForm ? "Close Booking Form" : "Book Now – As a Stranger"}
+              <Link to="/book/goa" className="booking-toggle-button">
+                Book Now – As a Stranger
                 <ArrowRight size={18} />
-              </button>
-
-              {showBookingForm && (
-                <div className="booking-form-wrapper">
-                  <GoaBookingCheckout />
-                </div>
-              )}
+              </Link>
 
               <span>
-                Your booking is subject to successful payment verification
-                and confirmation by ChaloMawaTrip.
+                Full payment of ₹17,999 per traveller. Your booking is
+                subject to successful payment verification and confirmation
+                by ChaloMawa Trips.
               </span>
             </>
           ) : (
@@ -592,8 +605,12 @@ export default function TripDetails() {
                 when the journey and arrangements are finalised.
               </p>
 
-              <Link to={`/enquire/${trip.slug}`} className="btn btn-primary">
-                I'm interested <ArrowRight size={18} />
+              <Link
+                to={`/enquire/${trip.slug}`}
+                className="btn btn-primary"
+              >
+                I'm interested
+                <ArrowRight size={18} />
               </Link>
 
               <span>
@@ -604,6 +621,7 @@ export default function TripDetails() {
           )}
         </section>
 
+        {/* FOOTER NOTE */}
         <div className="trip-details-footer-note">
           <Camera size={18} />
           <span>CHALOMAWATRIP • TRAVEL • EXPLORE • MAKE MEMORIES</span>

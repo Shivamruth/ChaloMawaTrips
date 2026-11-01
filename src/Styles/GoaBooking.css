@@ -1,0 +1,148 @@
+
+.goa-booking-page {
+  min-height: 80vh;
+  padding: 45px 20px 80px;
+  background: #f8f7f2;
+}
+
+.goa-booking-container {
+  width: min(100%, 950px);
+  margin: 0 auto;
+}
+
+.goa-booking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 35px;
+  color: #174b49;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.goa-booking-heading {
+  margin-bottom: 30px;
+}
+
+.goa-booking-heading .eyebrow,
+.goa-booking-form-heading .eyebrow {
+  color: #d97736;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.goa-booking-heading h1 {
+  margin: 12px 0;
+  color: #153f3d;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.goa-booking-heading p {
+  color: #68716c;
+  line-height: 1.7;
+}
+
+.goa-booking-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #e8e6dd;
+  border-radius: 18px;
+}
+
+.goa-booking-summary span {
+  color: #78817c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.goa-booking-summary h2 {
+  margin: 10px 0;
+  color: #174b49;
+}
+
+.goa-booking-summary p {
+  margin: 0;
+  color: #68716c;
+}
+
+.goa-booking-price {
+  min-width: 180px;
+  text-align: right;
+}
+
+.goa-booking-price strong {
+  display: block;
+  margin-top: 8px;
+  color: #174b49;
+  font-size: 30px;
+}
+
+.goa-booking-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px 5px;
+  margin-bottom: 30px;
+}
+
+.goa-booking-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #174b49;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.goa-booking-form-section {
+  padding: 30px;
+  background: white;
+  border: 1px solid #e8e6dd;
+  border-radius: 20px;
+}
+
+.goa-booking-form-heading {
+  margin-bottom: 25px;
+}
+
+.goa-booking-form-heading h2 {
+  margin: 10px 0;
+  color: #153f3d;
+  font-size: 28px;
+}
+
+.goa-booking-form-heading p {
+  color: #68716c;
+}
+
+.goa-booking-disclaimer {
+  margin-top: 25px;
+  color: #707872;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .goa-booking-page {
+    padding: 28px 15px 55px;
+  }
+
+  .goa-booking-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .goa-booking-price {
+    text-align: left;
+  }
+
+  .goa-booking-form-section {
+    padding: 20px 15px;
+  }
+}

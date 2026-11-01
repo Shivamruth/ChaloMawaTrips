@@ -8,7 +8,7 @@ import {
   HeartPulse,
   Phone,
   CreditCard,
-}  from "lucide-react";
+} from "lucide-react";
 import "./../Styles/GoaBookingCheckout.css";
 
 declare global {
@@ -17,9 +17,8 @@ declare global {
   }
 }
 
-const TOTAL_PER_PERSON = 1950000;
-const ADVANCE_PER_PERSON = 1365000;
-const BALANCE_PER_PERSON = TOTAL_PER_PERSON - ADVANCE_PER_PERSON;
+const TOTAL_PER_PERSON = 1799900; // ₹17,999 per traveller
+const DEPARTURE_DATE = "2026-11-17";
 
 type Traveller = {
   name: string;
@@ -42,7 +41,7 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
-function formatRupees(paise: number) {
+function formatRupees(paise: number): string {
   return (paise / 100).toLocaleString("en-IN", {
     style: "currency",
     currency: "INR",
@@ -53,10 +52,9 @@ function calculateAge(dateOfBirth: string): number {
   if (!dateOfBirth) return -1;
 
   const birth = new Date(`${dateOfBirth}T00:00:00`);
-  const departure = new Date("2026-11-17T00:00:00");
+  const departure = new Date(`${DEPARTURE_DATE}T00:00:00`);
 
   let age = departure.getFullYear() - birth.getFullYear();
-
   const monthDifference = departure.getMonth() - birth.getMonth();
 
   if (
@@ -89,8 +87,6 @@ export default function GoaBookingCheckout() {
 
   const travellerCount = travellers.length;
   const total = TOTAL_PER_PERSON * travellerCount;
-  const advance = ADVANCE_PER_PERSON * travellerCount;
-  const balance = BALANCE_PER_PERSON * travellerCount;
 
   function updateTraveller(
     index: number,
@@ -105,6 +101,8 @@ export default function GoaBookingCheckout() {
   }
 
   function changeTravellerCount(count: number) {
+    if (!Number.isInteger(count) || count < 1 || count > 12) return;
+
     setTravellers((current) => {
       if (count > current.length) {
         return [
@@ -133,29 +131,36 @@ export default function GoaBookingCheckout() {
       !emergencyRelationship.trim() ||
       !emergencyPhone.trim()
     ) {
-      setMessage("Please complete all contact and emergency contact details.");
+      setMessage(
+        "Please complete all contact and emergency contact details."
+      );
       return;
     }
 
     for (let i = 0; i < travellers.length; i++) {
       const traveller = travellers[i];
-      const age = calculateAge(traveller.dateOfBirth);
 
       if (!traveller.name.trim() || !traveller.dateOfBirth) {
-        setMessage(`Please complete the name and date of birth for Traveller ${i + 1}.`);
+        setMessage(
+          `Please complete the name and date of birth for Traveller ${i + 1}.`
+        );
         return;
       }
 
+      const age = calculateAge(traveller.dateOfBirth);
+
       if (age < 20 || age > 35) {
         setMessage(
-          `Traveller ${i + 1} must be between 20 and 35 years old. Current calculated age: ${age}.`
+          `Traveller ${i + 1} must be between 20 and 35 years old on the departure date.`
         );
         return;
       }
     }
 
     if (!acceptedTerms) {
-      setMessage("Please accept the booking and payment terms before continuing.");
+      setMessage(
+        "Please accept the booking and payment terms before continuing."
+      );
       return;
     }
 
@@ -165,7 +170,9 @@ export default function GoaBookingCheckout() {
       const scriptLoaded = await loadRazorpayScript();
 
       if (!scriptLoaded) {
-        throw new Error("Unable to load Razorpay Checkout. Please try again.");
+        throw new Error(
+          "Unable to load Razorpay Checkout. Please try again."
+        );
       }
 
       const leadTraveller = travellers[0];
@@ -192,7 +199,19 @@ export default function GoaBookingCheckout() {
       const orderData = await orderResponse.json();
 
       if (!orderResponse.ok) {
-        throw new Error(orderData.error || "Unable to start payment.");
+        throw new Error(
+          orderData.error || "Unable to start payment."
+        );
+      }
+
+      if (
+        !orderData.order_id ||
+        !orderData.key_id ||
+        Number(orderData.amount) !== total
+      ) {
+        throw new Error(
+          "The payment order amount does not match your booking total. Please contact support."
+        );
       }
 
       const options = {
@@ -200,26 +219,34 @@ export default function GoaBookingCheckout() {
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Chalo Mawa Trips",
-        description: `Goa trip – ${travellerCount} traveller(s), 70% advance`,
+        description: `Goa trip – ${travellerCount} traveller(s), full payment`,
         order_id: orderData.order_id,
+
         prefill: {
           name: leadTraveller.name,
           email,
           contact: phone,
         },
+
         notes: {
           trip: "Goa",
           travellers: String(travellerCount),
+          payment_type: "full_payment",
         },
+
         theme: {
           color: "#174c46",
         },
+
         modal: {
           ondismiss: () => {
             setLoading(false);
-            setMessage("Payment window closed. No booking confirmation was issued.");
+            setMessage(
+              "Payment window closed. No booking confirmation was issued."
+            );
           },
         },
+
         handler: async (response: any) => {
           try {
             const verifyResponse = await fetch("/api/verify-payment", {
@@ -240,16 +267,17 @@ export default function GoaBookingCheckout() {
               );
             }
 
-            if (!verification.captured) {
+            if (!verification.captured || !verification.saved) {
               setMessage(
-                "Payment response verified, but payment is not captured yet. Please contact Chalo Mawa Trips before trying again."
+                "Payment verification is not complete yet. Please contact Chalo Mawa Trips before retrying."
               );
               return;
             }
 
             setBookingReference(verification.payment_id);
+
             setMessage(
-              "Your advance payment has been verified and captured. Your booking is awaiting organiser confirmation."
+              "Your full payment has been verified and captured. Your booking is awaiting organiser confirmation."
             );
           } catch (error: any) {
             setMessage(
@@ -275,7 +303,9 @@ export default function GoaBookingCheckout() {
       checkout.open();
     } catch (error: any) {
       setLoading(false);
-      setMessage(error.message || "Something went wrong. Please try again.");
+      setMessage(
+        error.message || "Something went wrong. Please try again."
+      );
     }
   }
 
@@ -304,7 +334,9 @@ export default function GoaBookingCheckout() {
             Number of travellers
             <select
               value={travellerCount}
-              onChange={(e) => changeTravellerCount(Number(e.target.value))}
+              onChange={(e) =>
+                changeTravellerCount(Number(e.target.value))
+              }
             >
               {Array.from({ length: 12 }, (_, i) => i + 1).map((count) => (
                 <option key={count} value={count}>
@@ -341,11 +373,22 @@ export default function GoaBookingCheckout() {
                       type="date"
                       value={traveller.dateOfBirth}
                       onChange={(e) =>
-                        updateTraveller(index, "dateOfBirth", e.target.value)
+                        updateTraveller(
+                          index,
+                          "dateOfBirth",
+                          e.target.value
+                        )
                       }
                     />
+
                     {traveller.dateOfBirth && (
-                      <span className={age >= 20 && age <= 35 ? "age-valid" : "age-invalid"}>
+                      <span
+                        className={
+                          age >= 20 && age <= 35
+                            ? "age-valid"
+                            : "age-invalid"
+                        }
+                      >
                         {age} years old
                         {age >= 20 && age <= 35
                           ? " — Eligible"
@@ -361,12 +404,17 @@ export default function GoaBookingCheckout() {
                     rows={2}
                     value={traveller.medicalInfo}
                     onChange={(e) =>
-                      updateTraveller(index, "medicalInfo", e.target.value)
+                      updateTraveller(
+                        index,
+                        "medicalInfo",
+                        e.target.value
+                      )
                     }
-                    placeholder="Mention any relevant medical information, or write None"
+                    placeholder="Mention relevant medical information, or write None"
                   />
                   <span className="field-hint">
-                    Share only information relevant to your safety during the trip.
+                    Share only information relevant to your safety during
+                    the trip.
                   </span>
                 </label>
               </div>
@@ -435,7 +483,9 @@ export default function GoaBookingCheckout() {
               <input
                 required
                 value={emergencyRelationship}
-                onChange={(e) => setEmergencyRelationship(e.target.value)}
+                onChange={(e) =>
+                  setEmergencyRelationship(e.target.value)
+                }
                 placeholder="e.g. Parent, sibling, friend"
               />
             </label>
@@ -504,24 +554,20 @@ export default function GoaBookingCheckout() {
 
           <div className="advance-payment-row">
             <div>
-              <span>70% advance payable now</span>
-              <strong>{formatRupees(advance)}</strong>
+              <span>Full payment payable now</span>
+              <strong>{formatRupees(total)}</strong>
             </div>
             <span className="payment-due-tag">Pay now</span>
-          </div>
-
-          <div className="payment-row balance-row">
-            <span>Remaining 30%</span>
-            <strong>{formatRupees(balance)}</strong>
           </div>
 
           <div className="payment-deadline">
             <CalendarDays size={19} />
             <p>
               <strong>Payment terms</strong>
-              Pay 70% of the total trip amount now to reserve your place.
-              The remaining 30% must be paid on or before
-              <strong> 15 November 2026</strong>, two days before departure.
+              Pay the full trip amount of ₹17,999 per traveller at the
+              time of booking. There is no remaining balance payment.
+              Your booking is subject to successful payment verification
+              and organiser confirmation.
             </p>
           </div>
         </div>
@@ -535,9 +581,9 @@ export default function GoaBookingCheckout() {
           <span>
             I confirm that the traveller details provided are accurate,
             everyone meets the 20–35 age requirement, and I agree to the
-            70% advance and 30% balance payment schedule. I consent to the
-            organisers using the submitted contact and relevant medical
-            information for trip coordination and safety.
+            100% full payment at booking. I consent to the organisers
+            using the submitted contact and relevant medical information
+            for trip coordination and safety.
           </span>
         </label>
 
@@ -546,7 +592,9 @@ export default function GoaBookingCheckout() {
           type="submit"
           disabled={loading}
         >
-          {loading ? "Processing..." : `Pay ${formatRupees(advance)} & Reserve`}
+          {loading
+            ? "Processing..."
+            : `Pay ${formatRupees(total)} & Reserve`}
         </button>
 
         {message && (
@@ -563,9 +611,10 @@ export default function GoaBookingCheckout() {
 
         <p className="goa-payment-note">
           <ShieldCheck size={17} />
-          Payment is subject to successful verification. Your booking is
-          confirmed only after payment capture and acknowledgement by the
-          Chalo Mawa Trips organisers. Please keep your payment reference.
+          Payment is subject to successful verification. Your booking
+          is confirmed only after payment capture and acknowledgement
+          by the Chalo Mawa Trips organisers. Please keep your payment
+          reference.
         </p>
       </form>
     </section>

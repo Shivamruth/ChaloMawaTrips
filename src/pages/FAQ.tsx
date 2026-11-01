@@ -29,6 +29,11 @@ const faqs = [
       "Trip dates, pricing and final arrangements will be published or shared once they have been confirmed.",
   },
   {
+    question: "What is the age requirement for the Goa trip?",
+    answer:
+      "All travellers must be 20 years or above on the 17 November 2026 departure date. There is no maximum age limit.",
+  },
+  {
     question: "Can I ask questions before expressing interest?",
     answer:
       "Yes. You can use the Contact page to send a question or ask for more information.",

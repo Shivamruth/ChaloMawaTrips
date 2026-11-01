@@ -320,7 +320,7 @@ export const trips: Trip[] = [
       "The duration is four nights and five days in Goa, in addition to overnight bus journeys.",
       "Accommodation is planned in North Goa around Candolim or Calangute; the property and room-sharing details are not confirmed.",
       "Carry a valid photo ID for travel and check-in.",
-      "Minimum age, eligibility and participation conditions will be shared before registration is confirmed.",
+      "All travellers must be 20 years or above on the 17 November 2026 departure date. There is no maximum age limit.",
       "Nightlife and water activities are optional and subject to availability, safety conditions and local rules.",
       "The itinerary may change due to weather, traffic, local access or other operational requirements.",
       "Final dates, price, inclusions, exclusions and cancellation/refund terms will be shared before any payment is requested.",
@@ -332,6 +332,11 @@ export const trips: Trip[] = [
     // =========================================
 
     faqs: [
+      {
+        question: "Is there an age requirement for the Goa trip?",
+        answer:
+          "All travellers must be at least 20 years old on 17 November 2026. There is no maximum age limit."
+      },
       {
         question: "Can I join this trip solo?",
         answer:

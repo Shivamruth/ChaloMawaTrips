@@ -138,9 +138,9 @@ export default async function handler(req: any, res: any) {
 
       const age = ageOnDeparture(traveller.dateOfBirth);
 
-      if (age < 20 || age > 35) {
+      if (age < 20) {
         return res.status(400).json({
-          error: `Traveller ${i + 1} must be between 20 and 35 years old on the departure date.`,
+          error: `Traveller ${i + 1} must be at least 20 years old on 17 November 2026.`,
         });
       }
 

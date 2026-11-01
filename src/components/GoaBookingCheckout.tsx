@@ -150,9 +150,9 @@ export default function GoaBookingCheckout() {
 
       const age = calculateAge(traveller.dateOfBirth);
 
-      if (age < 20 || age > 35) {
+      if (age < 20) {
         setMessage(
-          `Traveller ${i + 1} must be between 20 and 35 years old on the departure date.`
+          `Traveller ${i + 1} must be at least 20 years old on 17 November 2026.`
         );
         return;
       }
@@ -307,7 +307,7 @@ export default function GoaBookingCheckout() {
         <h2>Book now, as a stranger.</h2>
         <p>
           Share your details to register for the Goa group getaway.
-          All travellers must be between 20 and 35 years old.
+          All travellers must be 20 years or above on 17 November 2026.
         </p>
       </div>
 
@@ -369,13 +369,13 @@ export default function GoaBookingCheckout() {
                     {traveller.dateOfBirth && (
                       <span
                         className={
-                          age >= 20 && age <= 35 ? "age-valid" : "age-invalid"
+                          age >= 20 ? "age-valid" : "age-invalid"
                         }
                       >
                         {age} years old
-                        {age >= 20 && age <= 35
-                          ? " — Eligible"
-                          : " — Not eligible"}
+                        {age >= 20
+                          ? " — 20 years or above — Eligible"
+                          : " — Below 20 years — Not eligible"}
                       </span>
                     )}
                   </label>
@@ -579,7 +579,7 @@ export default function GoaBookingCheckout() {
                 <div>
                   <strong>2. Age and reporting</strong>
                   <p>
-                    Travellers must be 20–35 years old on 17 November 2026.
+                    Travellers must be 20 years or above on 17 November 2026. There is no maximum age limit.
                     Report at Miyapur, Hyderabad, on 17 November by the
                     communicated reporting time. Arrive at least 30 minutes
                     early. The bus departs at 6:00 PM.
@@ -682,8 +682,8 @@ export default function GoaBookingCheckout() {
           />
           <span>
             I have read and agree to the Trip Rules & Regulations. I confirm
-            that all traveller details are accurate, everyone meets the
-            20–35 age requirement, and I understand the document requirements
+            that all traveller details are accurate, everyone is at least 20
+            years old on the departure date, and I understand the document requirements
             and full-payment terms.
             <strong> This agreement is required to proceed with payment.</strong>
           </span>

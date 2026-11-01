@@ -1,43 +1,36 @@
 
-/* =====================================
-   GOA BOOKING FORM
-===================================== */
-
 .goa-booking {
   width: 100%;
-  max-width: 760px;
-  margin: 35px auto 0;
-  padding: 32px;
-  border: 1px solid #e8e5dc;
-  border-radius: 22px;
-  background: #fffdf8;
-  color: #174c46;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.13);
-  text-align: left;
+  max-width: 900px;
+  margin: 0 auto;
+  color: #243b35;
 }
 
 .goa-booking-heading {
-  margin-bottom: 30px;
   text-align: center;
+  margin-bottom: 32px;
 }
 
 .goa-booking-heading .eyebrow {
-  color: #d9822d;
+  display: inline-block;
+  color: #bd794c;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 2px;
+  margin-bottom: 10px;
 }
 
 .goa-booking-heading h2 {
-  margin: 10px 0;
   color: #174c46;
-  font-size: clamp(27px, 4vw, 38px);
-  line-height: 1.2;
+  font-size: clamp(27px, 4vw, 36px);
+  margin: 0 0 9px;
+  letter-spacing: -1px;
 }
 
 .goa-booking-heading p {
-  margin: 0;
-  color: #68736c;
+  max-width: 560px;
+  margin: 0 auto;
+  color: #718078;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -45,91 +38,90 @@
 .goa-booking-form {
   display: flex;
   flex-direction: column;
-  gap: 23px;
+  gap: 19px;
 }
 
-/* FORM SECTIONS */
-
-.booking-form-section {
+.booking-form-section,
+.goa-payment-summary,
+.booking-rules {
+  background: #fff;
+  border: 1px solid #e7ece7;
+  border-radius: 15px;
   padding: 23px;
-  border: 1px solid #eae5da;
-  border-radius: 16px;
-  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(30, 60, 45, 0.035);
 }
 
-.booking-section-title {
+.booking-section-title,
+.rules-heading {
   display: flex;
-  align-items: flex-start;
-  gap: 13px;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 21px;
 }
 
-.booking-section-title > svg {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+.booking-section-title > svg,
+.rules-heading > svg {
+  width: 39px;
+  height: 39px;
   padding: 10px;
-  border-radius: 12px;
-  background: #fff1d0;
-  color: #d9822d;
-}
-
-.booking-section-title h3 {
-  margin: 0 0 5px;
+  flex-shrink: 0;
   color: #174c46;
-  font-size: 18px;
+  background: #edf5f0;
+  border-radius: 11px;
 }
 
-.booking-section-title p {
-  margin: 0;
-  color: #7b837d;
+.booking-section-title h3,
+.rules-heading h3 {
+  color: #174c46;
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.booking-section-title p,
+.rules-heading p {
+  color: #849088;
   font-size: 12px;
-  line-height: 1.6;
-}
-
-/* INPUTS */
-
-.booking-fields-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
+  margin: 0;
+  line-height: 1.5;
 }
 
 .booking-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 17px;
-  color: #294f48;
+  color: #35483f;
   font-size: 13px;
-  font-weight: 700;
-}
-
-.booking-field:last-child {
-  margin-bottom: 0;
+  font-weight: 650;
+  margin-bottom: 16px;
 }
 
 .booking-field input,
 .booking-field select,
 .booking-field textarea {
-  display: block;
   width: 100%;
   min-width: 0;
-  padding: 13px 14px;
-  border: 1px solid #d9e0d9;
+  border: 1px solid #dfe7e0;
   border-radius: 9px;
+  background: #fbfcfa;
+  padding: 12px 13px;
+  color: #263b32;
+  font: inherit;
+  font-size: 13px;
   outline: none;
-  background: #fff;
-  color: #263f39;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 400;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.booking-field input,
-.booking-field select {
-  min-height: 46px;
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+  border-color: #568d77;
+  box-shadow: 0 0 0 3px rgba(86, 141, 119, 0.12);
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+  color: #a4aea7;
+  font-weight: 400;
 }
 
 .booking-field textarea {
@@ -137,24 +129,32 @@
   line-height: 1.6;
 }
 
-.booking-field input::placeholder,
-.booking-field textarea::placeholder {
-  color: #a0a9a3;
-}
-
-.booking-field input:focus,
-.booking-field select:focus,
-.booking-field textarea:focus {
-  border-color: #d9822d;
-  box-shadow: 0 0 0 3px rgba(217, 130, 45, 0.12);
+.booking-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
 }
 
 .full-width {
   grid-column: 1 / -1;
 }
 
+.traveller-card {
+  padding: 17px;
+  margin: 13px 0 18px;
+  border: 1px solid #e7ece7;
+  border-radius: 12px;
+  background: #fbfcfa;
+}
+
+.traveller-card h4 {
+  margin: 0 0 15px;
+  color: #174c46;
+  font-size: 14px;
+}
+
 .field-hint {
-  color: #858e87;
+  color: #89958d;
   font-size: 11px;
   font-weight: 400;
   line-height: 1.5;
@@ -162,243 +162,331 @@
 
 .age-valid,
 .age-invalid {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .age-valid {
-  color: #23834f;
+  color: #238253;
 }
 
 .age-invalid {
-  color: #c54c3f;
+  color: #c04c42;
 }
-
-/* TRAVELLER CARD */
-
-.traveller-card {
-  margin-top: 17px;
-  padding: 19px;
-  border: 1px solid #eee6d9;
-  border-radius: 13px;
-  background: #fffdf8;
-}
-
-.traveller-card h4 {
-  margin: 0 0 17px;
-  color: #174c46;
-  font-size: 15px;
-}
-
-/* BOARDING */
 
 .boarding-info-card {
   display: grid;
-  gap: 13px;
-  padding: 18px;
-  border-radius: 12px;
-  background: #f1f6f2;
-}
-
-.boarding-info-card > div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.boarding-info-card span {
-  color: #7b837d;
-  font-size: 12px;
-}
-
-.boarding-info-card strong {
-  color: #174c46;
-  font-size: 14px;
-}
-
-/* PAYMENT SUMMARY */
-
-.goa-payment-summary {
-  padding: 25px;
-  border: 1px solid #e8e1d4;
-  border-radius: 16px;
-  background: #ffffff;
-  color: #174c46;
-}
-
-.goa-payment-summary .booking-section-title {
-  margin-bottom: 17px;
-}
-
-.payment-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 13px 0;
-  border-bottom: 1px solid #eeeae1;
-  color: #69746d;
-  font-size: 13px;
-}
-
-.payment-row strong {
-  color: #174c46;
-  font-size: 14px;
-  text-align: right;
-}
-
-.total-row {
-  color: #174c46;
-  font-weight: 800;
-}
-
-.total-row strong {
-  font-size: 18px;
-}
-
-.advance-payment-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 17px;
-  padding: 17px;
-  border: 1px solid #f3d38a;
-  border-radius: 12px;
-  background: #fff4d8;
+  padding: 16px;
+  background: #f4f8f4;
+  border-radius: 11px;
 }
 
-.advance-payment-row > div {
+.boarding-info-card div {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+.boarding-info-card span {
+  color: #819087;
+  font-size: 11px;
+}
+
+.boarding-info-card strong {
+  color: #244b3e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.goa-payment-summary {
+  background: #f9fbf8;
+  border-color: #dfe9df;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  color: #758078;
+  font-size: 13px;
+  border-bottom: 1px solid #e9eee8;
+}
+
+.payment-row strong {
+  color: #35483f;
+}
+
+.total-row {
+  padding: 15px 0;
+  color: #174c46;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.total-row strong {
+  color: #174c46;
+  font-size: 18px;
+}
+
+.advance-payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 14px;
+  background: #edf5ee;
+  border: 1px solid #d9e9da;
+  border-radius: 10px;
+}
+
+.advance-payment-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .advance-payment-row span {
-  color: #8c6421;
+  color: #52725e;
   font-size: 12px;
-  font-weight: 700;
 }
 
 .advance-payment-row strong {
   color: #174c46;
-  font-size: 23px;
+  font-size: 20px;
 }
 
-.advance-payment-row .payment-due-tag {
+.payment-due-tag {
   padding: 7px 11px;
-  border-radius: 30px;
-  background: #174c46;
-  color: #fff;
-  font-size: 11px;
-}
-
-.balance-row {
-  border-bottom: none;
+  color: #fff !important;
+  background: #26754e;
+  border-radius: 20px;
+  font-size: 11px !important;
+  font-weight: 700;
 }
 
 .payment-deadline {
   display: flex;
+  gap: 10px;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 15px;
-  border-radius: 11px;
-  background: #edf5f1;
-  color: #526b60;
+  margin-top: 15px;
+  color: #718078;
 }
 
 .payment-deadline svg {
   flex-shrink: 0;
+  color: #bd794c;
   margin-top: 2px;
-  color: #d9822d;
 }
 
 .payment-deadline p {
   margin: 0;
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .payment-deadline strong {
-  color: #174c46;
+  display: block;
+  color: #35483f;
+  margin-bottom: 3px;
 }
 
-/* CONSENT */
+/* Rules and regulations */
+
+.booking-rules {
+  padding: 21px;
+  background: #fbfcfa;
+}
+
+.rules-heading {
+  margin-bottom: 15px;
+}
+
+.rules-details {
+  border: 1px solid #e3eae2;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.rules-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  color: #174c46;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rules-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-details summary span {
+  font-size: 20px;
+  color: #bd794c;
+  transition: transform 0.2s;
+}
+
+.rules-details[open] summary {
+  border-bottom: 1px solid #e8eee7;
+}
+
+.rules-details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.rules-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  padding: 17px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rule-item > svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #bd794c;
+  margin-top: 2px;
+}
+
+.rule-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #294b3c;
+  font-size: 12px;
+}
+
+.rule-item p {
+  margin: 0;
+  color: #77837b;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.document-reminder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+  padding: 13px;
+  border: 1px solid #eee4d6;
+  border-radius: 10px;
+  background: #fffaf3;
+}
+
+.document-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: #a96c3e;
+  background: #f8ead9;
+  border-radius: 9px;
+}
+
+.document-reminder strong {
+  display: block;
+  color: #765133;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.document-reminder p {
+  margin: 0;
+  color: #8b765f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Mandatory agreement */
 
 .booking-consent {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 11px;
   padding: 16px;
-  border: 1px solid #e8e5dc;
+  border: 1px solid #dfe9df;
   border-radius: 11px;
-  background: #fff;
-  color: #69746d;
-  font-size: 12px;
-  line-height: 1.8;
+  background: #f5f9f4;
   cursor: pointer;
 }
 
 .booking-consent input {
-  flex-shrink: 0;
   width: 17px;
   height: 17px;
-  margin-top: 3px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
   accent-color: #174c46;
   cursor: pointer;
 }
 
-/* PAYMENT BUTTON */
+.booking-consent span {
+  color: #65756a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.booking-consent strong {
+  color: #174c46;
+}
 
 .goa-pay-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  min-height: 55px;
-  padding: 15px 20px;
+  min-height: 53px;
+  padding: 14px 20px;
   border: none;
-  border-radius: 11px;
-  background: #e8753b;
+  border-radius: 10px;
   color: #fff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 800;
+  background: #174c46;
+  font-size: 14px;
+  font-weight: 750;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
 }
 
 .goa-pay-button:hover:not(:disabled) {
+  background: #226458;
   transform: translateY(-2px);
-  background: #d95f28;
 }
 
 .goa-pay-button:disabled {
-  opacity: 0.65;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-/* PAYMENT MESSAGES */
-
 .goa-payment-message {
   margin: 0;
-  padding: 14px 16px;
-  border: 1px solid #e8d8b8;
-  border-radius: 10px;
-  background: #fff4d8;
-  color: #72541e;
+  padding: 13px 15px;
+  border-radius: 9px;
+  color: #80522c;
+  background: #fff6e9;
+  border: 1px solid #f1dfc6;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .goa-payment-reference {
   margin: 0;
-  padding: 14px 16px;
-  border: 1px solid #b9ddc4;
-  border-radius: 10px;
-  background: #eff9f1;
-  color: #24613b;
+  padding: 12px;
+  background: #eef7ef;
+  border-radius: 9px;
+  color: #245a3d;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -408,65 +496,54 @@
   align-items: flex-start;
   gap: 9px;
   margin: 0;
-  color: #7c857e;
+  color: #849087;
   font-size: 11px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .goa-payment-note svg {
   flex-shrink: 0;
-  margin-top: 2px;
-  color: #d9822d;
+  color: #4d8566;
+  margin-top: 1px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-  .goa-booking {
-    padding: 19px 14px;
-    border-radius: 16px;
-  }
-
+@media (max-width: 650px) {
   .booking-form-section,
-  .goa-payment-summary {
-    padding: 17px 14px;
+  .goa-payment-summary,
+  .booking-rules {
+    padding: 17px;
   }
 
-  .booking-fields-grid {
+  .booking-fields-grid,
+  .rules-content {
     grid-template-columns: 1fr;
-    gap: 0;
   }
 
-  .booking-field {
-    margin-bottom: 16px;
+  .boarding-info-card {
+    grid-template-columns: 1fr;
+    gap: 13px;
   }
 
-  .traveller-card {
-    padding: 14px;
+  .boarding-info-card div {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1e9e1;
   }
 
-  .advance-payment-row {
-    align-items: flex-start;
-    flex-direction: column;
+  .boarding-info-card div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .advance-payment-row strong {
-    font-size: 21px;
+    font-size: 18px;
   }
 
-  .payment-row {
-    font-size: 12px;
+  .goa-booking-heading {
+    margin-bottom: 23px;
   }
 
-  .payment-row strong {
-    font-size: 13px;
-  }
-
-  .booking-section-title h3 {
-    font-size: 16px;
-  }
-
-  .goa-pay-button {
-    font-size: 14px;
+  .booking-section-title h3,
+  .rules-heading h3 {
+    font-size: 15px;
   }
 }

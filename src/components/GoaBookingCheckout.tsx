@@ -8,7 +8,10 @@ import {
   HeartPulse,
   Phone,
   CreditCard,
-} from "lucide-react";
+  FileText,
+  IdCard,
+  Users,
+}  from "lucide-react";
 import "./../Styles/GoaBookingCheckout.css";
 
 declare global {
@@ -17,7 +20,7 @@ declare global {
   }
 }
 
-const TOTAL_PER_PERSON = 1799900; // ₹17,999 per traveller
+const TOTAL_PER_PERSON = 1799900;
 const DEPARTURE_DATE = "2026-11-17";
 
 type Traveller = {
@@ -45,6 +48,7 @@ function formatRupees(paise: number): string {
   return (paise / 100).toLocaleString("en-IN", {
     style: "currency",
     currency: "INR",
+    maximumFractionDigits: 0,
   });
 }
 
@@ -75,7 +79,6 @@ export default function GoaBookingCheckout() {
 
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-
   const [emergencyName, setEmergencyName] = useState("");
   const [emergencyRelationship, setEmergencyRelationship] = useState("");
   const [emergencyPhone, setEmergencyPhone] = useState("");
@@ -131,9 +134,7 @@ export default function GoaBookingCheckout() {
       !emergencyRelationship.trim() ||
       !emergencyPhone.trim()
     ) {
-      setMessage(
-        "Please complete all contact and emergency contact details."
-      );
+      setMessage("Please complete all contact and emergency contact details.");
       return;
     }
 
@@ -158,9 +159,7 @@ export default function GoaBookingCheckout() {
     }
 
     if (!acceptedTerms) {
-      setMessage(
-        "Please accept the booking and payment terms before continuing."
-      );
+      setMessage("Please accept the trip rules before continuing to payment.");
       return;
     }
 
@@ -170,9 +169,7 @@ export default function GoaBookingCheckout() {
       const scriptLoaded = await loadRazorpayScript();
 
       if (!scriptLoaded) {
-        throw new Error(
-          "Unable to load Razorpay Checkout. Please try again."
-        );
+        throw new Error("Unable to load Razorpay Checkout. Please try again.");
       }
 
       const leadTraveller = travellers[0];
@@ -199,9 +196,7 @@ export default function GoaBookingCheckout() {
       const orderData = await orderResponse.json();
 
       if (!orderResponse.ok) {
-        throw new Error(
-          orderData.error || "Unable to start payment."
-        );
+        throw new Error(orderData.error || "Unable to start payment.");
       }
 
       if (
@@ -275,7 +270,6 @@ export default function GoaBookingCheckout() {
             }
 
             setBookingReference(verification.payment_id);
-
             setMessage(
               "Your full payment has been verified and captured. Your booking is awaiting organiser confirmation."
             );
@@ -295,17 +289,14 @@ export default function GoaBookingCheckout() {
       checkout.on("payment.failed", (response: any) => {
         setLoading(false);
         setMessage(
-          response?.error?.description ||
-            "Payment failed. Please try again."
+          response?.error?.description || "Payment failed. Please try again."
         );
       });
 
       checkout.open();
     } catch (error: any) {
       setLoading(false);
-      setMessage(
-        error.message || "Something went wrong. Please try again."
-      );
+      setMessage(error.message || "Something went wrong. Please try again.");
     }
   }
 
@@ -334,9 +325,7 @@ export default function GoaBookingCheckout() {
             Number of travellers
             <select
               value={travellerCount}
-              onChange={(e) =>
-                changeTravellerCount(Number(e.target.value))
-              }
+              onChange={(e) => changeTravellerCount(Number(e.target.value))}
             >
               {Array.from({ length: 12 }, (_, i) => i + 1).map((count) => (
                 <option key={count} value={count}>
@@ -373,20 +362,14 @@ export default function GoaBookingCheckout() {
                       type="date"
                       value={traveller.dateOfBirth}
                       onChange={(e) =>
-                        updateTraveller(
-                          index,
-                          "dateOfBirth",
-                          e.target.value
-                        )
+                        updateTraveller(index, "dateOfBirth", e.target.value)
                       }
                     />
 
                     {traveller.dateOfBirth && (
                       <span
                         className={
-                          age >= 20 && age <= 35
-                            ? "age-valid"
-                            : "age-invalid"
+                          age >= 20 && age <= 35 ? "age-valid" : "age-invalid"
                         }
                       >
                         {age} years old
@@ -404,17 +387,12 @@ export default function GoaBookingCheckout() {
                     rows={2}
                     value={traveller.medicalInfo}
                     onChange={(e) =>
-                      updateTraveller(
-                        index,
-                        "medicalInfo",
-                        e.target.value
-                      )
+                      updateTraveller(index, "medicalInfo", e.target.value)
                     }
                     placeholder="Mention relevant medical information, or write None"
                   />
                   <span className="field-hint">
-                    Share only information relevant to your safety during
-                    the trip.
+                    Share only information relevant to your safety during the trip.
                   </span>
                 </label>
               </div>
@@ -483,9 +461,7 @@ export default function GoaBookingCheckout() {
               <input
                 required
                 value={emergencyRelationship}
-                onChange={(e) =>
-                  setEmergencyRelationship(e.target.value)
-                }
+                onChange={(e) => setEmergencyRelationship(e.target.value)}
                 placeholder="e.g. Parent, sibling, friend"
               />
             </label>
@@ -523,7 +499,7 @@ export default function GoaBookingCheckout() {
             </div>
             <div>
               <span>Arrival in Goa</span>
-              <strong>18 November 2026 · 12:00 Noon</strong>
+              <strong>18 November · Estimated</strong>
             </div>
           </div>
         </div>
@@ -564,11 +540,137 @@ export default function GoaBookingCheckout() {
             <CalendarDays size={19} />
             <p>
               <strong>Payment terms</strong>
-              Pay the full trip amount of ₹17,999 per traveller at the
-              time of booking. There is no remaining balance payment.
-              Your booking is subject to successful payment verification
+              Pay ₹17,999 per traveller at booking. There is no remaining
+              balance payment. Booking is subject to payment verification
               and organiser confirmation.
             </p>
+          </div>
+        </div>
+
+        <div className="booking-rules">
+          <div className="rules-heading">
+            <FileText size={21} />
+            <div>
+              <h3>Trip rules & regulations</h3>
+              <p>Please review these important guidelines before booking.</p>
+            </div>
+          </div>
+
+          <details className="rules-details">
+            <summary>Read all trip rules <span>+</span></summary>
+
+            <div className="rules-content">
+              <div className="rule-item">
+                <IdCard />
+                <div>
+                  <strong>1. Identity documents</strong>
+                  <p>
+                    Carry your original Aadhaar card throughout the trip.
+                    Submit one clear Aadhaar photocopy to the organisers
+                    before departure. Keep your original document safe.
+                    Carry a driving licence if you have one; it may be
+                    required for applicable activities.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <CalendarDays />
+                <div>
+                  <strong>2. Age and reporting</strong>
+                  <p>
+                    Travellers must be 20–35 years old on 17 November 2026.
+                    Report at Miyapur, Hyderabad, on 17 November by the
+                    communicated reporting time. Arrive at least 30 minutes
+                    early. The bus departs at 6:00 PM.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <Users />
+                <div>
+                  <strong>3. Group behaviour</strong>
+                  <p>
+                    Respect fellow travellers, organisers, staff and local
+                    residents. Harassment, abuse, fighting or disruptive
+                    behaviour will not be tolerated. Follow organiser
+                    instructions and inform them before leaving the group
+                    or accommodation.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <ShieldCheck />
+                <div>
+                  <strong>4. Safety and activities</strong>
+                  <p>
+                    Follow safety instructions and accommodation rules.
+                    Participate in water sports or other activities only
+                    through authorised operators and at your own discretion.
+                    Do not participate under the influence of alcohol or
+                    other intoxicating substances.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <HeartPulse />
+                <div>
+                  <strong>5. Health and personal responsibility</strong>
+                  <p>
+                    Inform organisers about relevant medical conditions,
+                    allergies or dietary needs. Take responsibility for
+                    personal belongings and follow applicable local laws.
+                    Travellers may be responsible for damage they cause
+                    to accommodation or other property.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <MapPin />
+                <div>
+                  <strong>6. Itinerary changes</strong>
+                  <p>
+                    The itinerary and activities may change due to weather,
+                    traffic, local restrictions, safety concerns or
+                    operational requirements. Estimated arrival times
+                    are not guaranteed.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rule-item">
+                <CreditCard />
+                <div>
+                  <strong>7. Payment and booking</strong>
+                  <p>
+                    The full trip amount of ₹17,999 per traveller is payable
+                    at booking. A booking is subject to successful payment
+                    verification and organiser confirmation. Cancellation
+                    and refund requests are governed by the applicable
+                    published cancellation policy. Personal expenses,
+                    alcohol and optional activities are excluded unless
+                    specifically listed as inclusions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div className="document-reminder">
+            <div className="document-icon">
+              <IdCard size={22} />
+            </div>
+            <div>
+              <strong>Documents to carry</strong>
+              <p>
+                Original Aadhaar card + one photocopy. Driving licence
+                if applicable.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -579,18 +681,18 @@ export default function GoaBookingCheckout() {
             onChange={(e) => setAcceptedTerms(e.target.checked)}
           />
           <span>
-            I confirm that the traveller details provided are accurate,
-            everyone meets the 20–35 age requirement, and I agree to the
-            100% full payment at booking. I consent to the organisers
-            using the submitted contact and relevant medical information
-            for trip coordination and safety.
+            I have read and agree to the Trip Rules & Regulations. I confirm
+            that all traveller details are accurate, everyone meets the
+            20–35 age requirement, and I understand the document requirements
+            and full-payment terms.
+            <strong> This agreement is required to proceed with payment.</strong>
           </span>
         </label>
 
         <button
           className="goa-pay-button"
           type="submit"
-          disabled={loading}
+          disabled={loading || !acceptedTerms}
         >
           {loading
             ? "Processing..."
@@ -611,10 +713,9 @@ export default function GoaBookingCheckout() {
 
         <p className="goa-payment-note">
           <ShieldCheck size={17} />
-          Payment is subject to successful verification. Your booking
-          is confirmed only after payment capture and acknowledgement
-          by the Chalo Mawa Trips organisers. Please keep your payment
-          reference.
+          Payment is subject to successful verification. Your booking awaits
+          acknowledgement by the Chalo Mawa Trips organisers. Keep your
+          payment reference safe.
         </p>
       </form>
     </section>
